@@ -7,7 +7,7 @@ import { TOPICS, lib } from "@/lib/content";
 import { articleProps, track } from "@/lib/analytics";
 import type { Article, TopicKey } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { ArticleCover, type CoverVariant, useCoverVariant } from "./ArticleCover";
+import { ArticleThumb } from "./ArticleThumb";
 import { ArticleRow, SaveButton, SourceLine } from "./ArticleRow";
 import { EXPLORE_TOP_KEY } from "./Feed";
 import { ChipRow } from "./ChipRow";
@@ -19,29 +19,19 @@ const HERO_COUNT = 3;
 /** 주제별 보기에서 한 번에 보여주는 글 개수. 더 있으면 "더보기"로 탐색 탭에 보낸다. */
 const TOPIC_LIMIT = 3;
 
-/** 최신 등록 글 카드. 위쪽 가운데에 초록 빛이 번지는 면 위에 제목·출처를 올린다. 높이는 180px 이상, 안 여백 24px(Figma 홈 프레임). */
-function HeroCard({ a, position, cover }: { a: Article; position: number; cover: CoverVariant }) {
+/**
+ * 최신 등록 글 카드(Apple Music "New" 카드 방식). 위에 큰 16:9 썸네일(모서리 hero 20px), 아래에 제목·영어 제목, 그 아래 출처와 저장.
+ * 카드 면(배경)은 없고 이미지가 카드의 얼굴이다. 768px 이상에서 마우스를 올리면 이미지만 커진다(ArticleThumb).
+ */
+function HeroCard({ a, position }: { a: Article; position: number }) {
   const href = `/contents/${a.id}`;
   const open = () => track("Article Opened", { ...articleProps(a.id), entry_point: "home_new", position });
   return (
-    <div
-      className={`flex min-h-45 w-full shrink-0 snap-start flex-col overflow-hidden rounded-hero ${cover === "none" ? "" : "bg-pd-tint"}`}
-      style={
-        cover === "none"
-          ? {
-              backgroundImage:
-                "radial-gradient(ellipse 71.5% 91.8% at 50% -8.2%, var(--color-pd-glow) 0%, var(--color-pd-glow-mid) 36.058%, var(--color-pd-glow-soft) 57.059%, var(--color-pd-tint) 100%)",
-            }
-          : undefined
-      }
-    >
-      {/* 커버 실험: 카드 위쪽 2:1 커버. 초록 빛 배경 대신 pd-tint 면 */}
-      {cover !== "none" && (
-        <Link href={href} onClick={open} tabIndex={-1} aria-hidden="true">
-          <ArticleCover a={a} variant={cover} shape="wide" />
-        </Link>
-      )}
-      <div className={`flex flex-1 flex-col justify-between gap-3.5 px-6 pb-6 ${cover === "none" ? "pt-6.5" : "pt-5"}`}>
+    <div className="group/article flex w-full shrink-0 snap-start flex-col gap-4">
+      <Link href={href} onClick={open} tabIndex={-1} aria-hidden="true">
+        <ArticleThumb a={a} className="w-full rounded-hero" />
+      </Link>
+      <div className="flex flex-col gap-3.5">
         <Link href={href} onClick={open} className="flex flex-col gap-1.5 text-left text-pd-ink-soft no-underline">
           <span className="text-title-md font-semibold tracking-body">{a.titleKo}</span>
           <span lang="en" className="text-body-md leading-6 tracking-body text-pd-ink-muted">
@@ -67,7 +57,6 @@ export function Home() {
   const [topic, setTopic] = useState<TopicKey>(TOPICS[0][0]);
   const [slide, setSlide] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
-  const cover = useCoverVariant();
 
   const latest = [...lib.arts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, HERO_COUNT);
   const inTopic = lib.arts.filter((a) => a.topic === topic).sort((a, b) => b.date.localeCompare(a.date));
@@ -95,7 +84,7 @@ export function Home() {
         {/* 좌우 여백 24px 안에서 카드 한 장 폭으로 넘기고, 다음 카드의 끝이 12px쯤 보인다 */}
         <div ref={trackRef} onScroll={onScroll} className="ns flex scroll-px-6 snap-x snap-mandatory gap-3 overflow-x-auto px-6">
           {latest.map((a, i) => (
-            <HeroCard key={a.id} a={a} position={i} cover={cover} />
+            <HeroCard key={a.id} a={a} position={i} />
           ))}
         </div>
         {latest.length > 1 && (

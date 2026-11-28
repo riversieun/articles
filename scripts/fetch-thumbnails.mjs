@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 원문 썸네일 주소 수집 (실험: 썸네일 노출 안).
+ * 원문 썸네일 주소 수집.
  * data/raw.ts 의 글 주소마다 원문이 공유용으로 내건 대표 이미지 주소를 찾아 data/thumbnails.json 에 적는다.
  * 이미지 파일은 내려받지 않는다(우리 서버에 복제본을 두지 않고, 화면에서 원 주소를 그대로 불러온다).
  *
@@ -85,6 +85,21 @@ async function viaMediumRss(url) {
   return { src: decode(src), via: "medium-rss" };
 }
 
+/** 목록 썸네일에 맞게 작은 크기를 요청한다(이미지 서버가 크기 파라미터를 지원하는 경우만). 가장 큰 칸이 홈 카드(약 380px, 2배 화면) */
+function sized(src) {
+  const u = new URL(src);
+  if (u.hostname === "cdn.sanity.io") {
+    u.searchParams.set("w", "960");
+    u.searchParams.set("q", "75");
+    u.searchParams.set("fm", "jpg");
+    u.searchParams.delete("auto");
+    return u.href;
+  }
+  if (u.hostname === "i.ytimg.com") return src.replace(/\/(maxresdefault|hqdefault)\.jpg$/, "/sddefault.jpg");
+  if (u.hostname === "cdn-images-1.medium.com") return src.replace(/\/max\/\d+\//, "/max/960/");
+  return src;
+}
+
 async function resolve(url) {
   const yt = ytId(url);
   if (yt) return viaYouTube(yt);
@@ -104,6 +119,7 @@ for (const { id, url } of items) {
   if (/^https?:\/\/(www\.)?nngroup\.com\/?$/.test(url)) continue; // 더미 글의 자리표시 주소
   try {
     const t = await resolve(url);
+    t.src = sized(t.src);
     if (!(await isImage(t.src))) throw new Error("이미지 응답 아님");
     out[id] = { ...t, checked: today };
     console.log(`ok   ${id.padEnd(6)} ${t.via.padEnd(15)} ${t.src.slice(0, 90)}`);

@@ -1,5 +1,5 @@
 export type TopicKey = "process" | "collab" | "ux" | "system" | "mindset";
-export type SourceKey = "figma" | "medium" | "hn" | "nng" | "lenny" | "verge";
+export type SourceKey = "figma" | "medium" | "hn" | "nng" | "lenny";
 
 /** data/raw.ts 의 원본 형태. 문장은 [영어, 한국어] 쌍 */
 export type RawArticle = {
@@ -58,7 +58,7 @@ export type Article = {
   /** 화면에 그리는 순서 그대로의 문단·소제목 */
   blocks: Block[];
   min: number;
-  /** 원문이 공유용으로 내건 대표 이미지 주소(data/thumbnails.json). 못 찾았으면 null. 썸네일 실험용 */
+  /** 원문이 공유용으로 내건 대표 이미지 주소(data/thumbnails.json). 못 찾았으면 null */
   thumb: string | null;
 };
 

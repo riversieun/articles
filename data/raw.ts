@@ -163,56 +163,5 @@ export const RAW: RawArticle[] = [
         ['Shared drafts turn review into collaboration.', '공유된 초안은 리뷰를 협업으로 바꿉니다.']
       ]
     ]
-  },
-
-  // ───── 썸네일 실험용 글 7개 (2026-11-28). 주소·영어 제목은 실제 원문, 한국어 제목만 임시 번역. 본문은 없다. 운영 빌드에서는 숨겨진다.
-  {
-    id: 't1', dummy: true, src: 'figma', topic: 'process', sourceLine: 'Figma', date: '2026.11.20', url: 'https://www.figma.com/blog/workflow-lab-specs-and-the-figma-agent/',
-    titleKo: '워크플로 랩: Specs와 Figma 에이전트로 맥락을 계획으로 바꾸기',
-    titleEn: 'Workflow lab: Turning context into a plan with Specs and the Figma agent',
-    summary: '썸네일 실험용 글이에요. 본문은 원문에서 읽어 주세요.',
-    paras: [[['Thumbnail test article.', '썸네일 실험용 글입니다.']]]
-  },
-  {
-    id: 't2', dummy: true, src: 'lenny', topic: 'mindset', kind: 'video', sourceLine: 'Lenny\'s Podcast', date: '2026.11.24', url: 'https://www.youtube.com/watch?v=H1gRkTkEo7I',
-    titleKo: '\'누구나 AI 빌더\'라는 말이 신화인 이유',
-    titleEn: 'Why "Everyone\'s An AI Builder" Is A Myth',
-    summary: '썸네일 실험용 글이에요. 본문은 원문에서 읽어 주세요.',
-    paras: [[['Thumbnail test article.', '썸네일 실험용 글입니다.']]]
-  },
-  {
-    id: 't3', dummy: true, src: 'medium', topic: 'process', sourceLine: 'UX Collective', date: '2026.11.22', url: 'https://uxdesign.cc/how-do-i-use-ai-as-a-solo-designer-956a3954614e',
-    titleKo: '혼자 일하는 디자이너가 AI를 쓰는 법',
-    titleEn: 'How I use AI as a solo designer',
-    summary: '썸네일 실험용 글이에요. 본문은 원문에서 읽어 주세요.',
-    paras: [[['Thumbnail test article.', '썸네일 실험용 글입니다.']]]
-  },
-  {
-    id: 't4', dummy: true, src: 'verge', topic: 'ux', sourceLine: 'The Verge', date: '2026.11.18', url: 'https://www.theverge.com/tech/875314/airtags-second-gen-review-item-tracker',
-    titleKo: '2세대 에어태그는 덤벙대는 사람의 가장 좋은 친구',
-    titleEn: 'The second-gen AirTags are a scatterbrain\'s best friend',
-    summary: '썸네일 실험용 글이에요. 본문은 원문에서 읽어 주세요.',
-    paras: [[['Thumbnail test article.', '썸네일 실험용 글입니다.']]]
-  },
-  {
-    id: 't5', dummy: true, src: 'figma', topic: 'system', kind: 'video', sourceLine: 'Figma', date: '2026.11.16', url: 'https://www.youtube.com/watch?v=3WvRF5yn47k',
-    titleKo: 'Figma 모션 팀이 캔버스에 3D 변형을 내놓기까지',
-    titleEn: 'How Figma\'s Motion Team Launched 3D Transform in the Canvas',
-    summary: '썸네일 실험용 글이에요. 본문은 원문에서 읽어 주세요.',
-    paras: [[['Thumbnail test article.', '썸네일 실험용 글입니다.']]]
-  },
-  {
-    id: 't6', dummy: true, src: 'medium', topic: 'mindset', sourceLine: 'UX Collective', date: '2026.11.14', url: 'https://uxdesign.cc/machines-are-trying-to-get-gut-feelings-while-youre-telling-me-to-ignore-mine-17095e56f22d',
-    titleKo: '기계는 직감을 배우려 하는데, 나에겐 직감을 무시하라니',
-    titleEn: 'Machines are trying to get gut feelings while you\'re telling me to ignore mine',
-    summary: '썸네일 실험용 글이에요. 본문은 원문에서 읽어 주세요.',
-    paras: [[['Thumbnail test article.', '썸네일 실험용 글입니다.']]]
-  },
-  {
-    id: 't7', dummy: true, src: 'verge', topic: 'ux', sourceLine: 'The Verge', date: '2026.11.12', url: 'https://www.theverge.com/tech/972254/nothing-ear-3a-earbuds-review',
-    titleKo: 'Nothing Ear (3a) 리뷰: 디자인으로 기억되는 이어폰',
-    titleEn: 'Nothing Ear (3a) earbuds review',
-    summary: '썸네일 실험용 글이에요. 본문은 원문에서 읽어 주세요.',
-    paras: [[['Thumbnail test article.', '썸네일 실험용 글입니다.']]]
   }
 ];

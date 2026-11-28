@@ -97,7 +97,6 @@ export const SOURCE_LABEL: Record<SourceKey, string> = {
   hn: "Hacker News",
   nng: "NN/g",
   lenny: "Lenny's Podcast",
-  verge: "The Verge",
 };
 
 /** "2026.10.08" → "2026년 10월 8일" */
