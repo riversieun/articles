@@ -5,6 +5,7 @@ import { articleProps, track } from "@/lib/analytics";
 import { SOURCE_LABEL, formatDate } from "@/lib/content";
 import { useStore } from "@/lib/store";
 import type { Article } from "@/lib/types";
+import { ArticleCover, useCoverVariant } from "./ArticleCover";
 import { IconBookmark, IconSparkle } from "./icons";
 
 /** 출처 · 발행일 한 줄. 별 아이콘 + 출처, 점, 날짜. 글 카드는 13px, 아티클 상세(large)는 14px */
@@ -49,6 +50,7 @@ export function ArticleRow({
   position: number;
   entryPoint?: string;
 }) {
+  const cover = useCoverVariant();
   return (
     // PC(md~): hover 색 변화 없음. 누르는 순간만 98%로 줄어 눌림을 알린다.
     <div className="md:transition-transform md:duration-150 md:ease-[cubic-bezier(0.23,1,0.32,1)] md:active:scale-[0.98] motion-reduce:transform-none">
@@ -56,12 +58,16 @@ export function ArticleRow({
       <Link
         href={`/contents/${a.id}`}
         onClick={() => track("Article Opened", { ...articleProps(a.id), entry_point: entryPoint, position })}
-        className="flex flex-col gap-1.5 px-6 pt-6 text-left text-pd-ink no-underline"
+        className="flex items-start gap-4 px-6 pt-6 text-left text-pd-ink no-underline"
       >
-        <span className="text-title-md font-semibold tracking-body">{a.titleKo}</span>
-        <span lang="en" className="text-body-md leading-6 tracking-body text-pd-ink-muted">
-          {a.titleEn}
+        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <span className="text-title-md font-semibold tracking-body">{a.titleKo}</span>
+          <span lang="en" className="text-body-md leading-6 tracking-body text-pd-ink-muted">
+            {a.titleEn}
+          </span>
         </span>
+        {/* 커버 실험: 목록 오른쪽 정사각 썸네일(모바일 80px, 768px~ 96px) */}
+        {cover !== "none" && <ArticleCover a={a} variant={cover} shape="square" className="size-20 rounded-panel md:size-24" />}
       </Link>
       <div className="mt-3.5 mb-6 flex h-6 items-center justify-between gap-3 pr-3.5 pl-6">
         <SourceLine a={a} />

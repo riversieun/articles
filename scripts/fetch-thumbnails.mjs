@@ -1,0 +1,115 @@
+#!/usr/bin/env node
+/**
+ * 원문 썸네일 주소 수집 (실험: 썸네일 노출 안).
+ * data/raw.ts 의 글 주소마다 원문이 공유용으로 내건 대표 이미지 주소를 찾아 data/thumbnails.json 에 적는다.
+ * 이미지 파일은 내려받지 않는다(우리 서버에 복제본을 두지 않고, 화면에서 원 주소를 그대로 불러온다).
+ *
+ *   node scripts/fetch-thumbnails.mjs          # 새로 찾은 글만
+ *   node scripts/fetch-thumbnails.mjs --all    # 전부 다시
+ *
+ * 출처별 방법
+ *   YouTube   : 공식 oEmbed API(thumbnail_url). maxresdefault 가 있으면 그것, 없으면 hqdefault.
+ *   Medium    : 글 페이지가 봇을 막아 403. 출판물 RSS(/feed)의 첫 이미지를 쓴다. RSS 에 없는(오래된) 글은 실패로 남긴다.
+ *   그 밖      : 글 HTML 의 og:image → twitter:image.
+ * 찾은 주소는 실제로 이미지가 오는지(200, image/*) 한 번 더 확인한다.
+ */
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+
+const RAW = new URL("../data/raw.ts", import.meta.url);
+const OUT = new URL("../data/thumbnails.json", import.meta.url);
+const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36";
+const all = process.argv.includes("--all");
+
+// raw.ts 는 한 글의 id·url 이 한 줄에 있다: id: 'r1', ... url: 'https://...'
+const items = [...readFileSync(RAW, "utf8").matchAll(/id: '([^']+)'[^\n]*?url: '([^']+)'/g)].map(([, id, url]) => ({ id, url }));
+const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
+const out = all ? {} : { ...prev };
+
+const decode = (s) => s.replace(/&amp;/g, "&").replace(/&#x2F;/g, "/").replace(/&quot;/g, '"');
+const get = (url) => fetch(url, { headers: { "user-agent": UA, accept: "text/html,application/xhtml+xml,*/*" }, redirect: "follow", signal: AbortSignal.timeout(20000) });
+
+function ytId(url) {
+  const u = new URL(url);
+  if (u.hostname === "youtu.be") return u.pathname.slice(1);
+  if (u.hostname.endsWith("youtube.com")) return u.searchParams.get("v");
+  return null;
+}
+const isMedium = (url) => /(^|\.)medium\.com$|^uxdesign\.cc$|^uxplanet\.org$|^bootcamp\.uxdesign\.cc$/.test(new URL(url).hostname);
+
+async function isImage(url) {
+  try {
+    const r = await fetch(url, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(20000) });
+    return r.ok && (r.headers.get("content-type") || "").startsWith("image/");
+  } catch {
+    return false;
+  }
+}
+
+async function viaYouTube(id) {
+  const r = await get(`https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}&format=json`);
+  if (!r.ok) throw new Error(`oEmbed ${r.status}`);
+  const j = await r.json();
+  const max = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  return { src: (await isImage(max)) ? max : j.thumbnail_url, via: "youtube-oembed" };
+}
+
+function metaImage(html) {
+  for (const key of ["og:image", "twitter:image", "og:image:url"]) {
+    const tag = html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${key}["'][^>]*>`, "i"))?.[0];
+    const content = tag?.match(/content=["']([^"']+)["']/i)?.[1];
+    if (content) return decode(content);
+  }
+  return null;
+}
+
+async function viaHtml(url) {
+  const r = await get(url);
+  if (!r.ok) throw new Error(`page ${r.status}`);
+  const src = metaImage(await r.text());
+  if (!src) throw new Error("og:image 없음");
+  return { src: new URL(src, url).href, via: "og-image" };
+}
+
+async function viaMediumRss(url) {
+  const u = new URL(url);
+  // medium.com/@user/slug → /feed/@user, 출판물 도메인 → /feed
+  const feed = u.hostname === "medium.com" ? `https://medium.com/feed/${u.pathname.split("/")[1]}` : `${u.origin}/feed`;
+  const r = await get(feed);
+  if (!r.ok) throw new Error(`rss ${r.status}`);
+  const xml = await r.text();
+  const slugId = u.pathname.split("-").pop();
+  const item = xml.split("<item>").find((it) => it.includes(slugId));
+  if (!item) throw new Error("RSS 에 없는 글(오래됨)");
+  const src = item.match(/<img[^>]+src="([^"]+)"/)?.[1];
+  if (!src) throw new Error("RSS 본문에 이미지 없음");
+  return { src: decode(src), via: "medium-rss" };
+}
+
+async function resolve(url) {
+  const yt = ytId(url);
+  if (yt) return viaYouTube(yt);
+  if (isMedium(url)) {
+    try {
+      return await viaHtml(url);
+    } catch {
+      return viaMediumRss(url);
+    }
+  }
+  return viaHtml(url);
+}
+
+const today = new Date().toISOString().slice(0, 10);
+for (const { id, url } of items) {
+  if (!all && out[id]?.src) continue;
+  if (/^https?:\/\/(www\.)?nngroup\.com\/?$/.test(url)) continue; // 더미 글의 자리표시 주소
+  try {
+    const t = await resolve(url);
+    if (!(await isImage(t.src))) throw new Error("이미지 응답 아님");
+    out[id] = { ...t, checked: today };
+    console.log(`ok   ${id.padEnd(6)} ${t.via.padEnd(15)} ${t.src.slice(0, 90)}`);
+  } catch (e) {
+    out[id] = { src: null, error: String(e.message || e), checked: today };
+    console.log(`fail ${id.padEnd(6)} ${e.message || e}`);
+  }
+}
+writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");

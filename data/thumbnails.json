@@ -1,0 +1,42 @@
+{
+  "r1": {
+    "src": "https://cdn.sanity.io/images/599r6htc/regionalized/72d55d007b0b6306b30d3555868e28f88a9f2f2d-3600x2025.png?w=1200&q=70&fit=max&auto=format",
+    "via": "og-image",
+    "checked": "2026-11-28"
+  },
+  "t1": {
+    "src": "https://cdn.sanity.io/images/599r6htc/regionalized/2ca1e62056e0643145440afac47fe74aac4957ea-1056x704.jpg?w=1200&q=70&fit=max&auto=format",
+    "via": "og-image",
+    "checked": "2026-11-28"
+  },
+  "t2": {
+    "src": "https://i.ytimg.com/vi/H1gRkTkEo7I/maxresdefault.jpg",
+    "via": "youtube-oembed",
+    "checked": "2026-11-28"
+  },
+  "t3": {
+    "src": "https://cdn-images-1.medium.com/max/1024/1*1-xVAhi_xe9_5QefGZDtrQ.png",
+    "via": "medium-rss",
+    "checked": "2026-11-28"
+  },
+  "t4": {
+    "src": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/268280_AirTags_2_AKrales_0003.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+    "via": "og-image",
+    "checked": "2026-11-28"
+  },
+  "t5": {
+    "src": "https://i.ytimg.com/vi/3WvRF5yn47k/maxresdefault.jpg",
+    "via": "youtube-oembed",
+    "checked": "2026-11-28"
+  },
+  "t6": {
+    "src": "https://cdn-images-1.medium.com/max/1024/0*smZ6ATMVtUz6qucK.jpeg",
+    "via": "medium-rss",
+    "checked": "2026-11-28"
+  },
+  "t7": {
+    "src": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/268654_Nothing_Ear_3A_JHiggins_0014.jpg?quality=90&strip=all&crop=0%2C14.488902354413%2C100%2C78.534031413613&w=1200",
+    "via": "og-image",
+    "checked": "2026-11-28"
+  }
+}
