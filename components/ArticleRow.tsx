@@ -47,7 +47,7 @@ export function SaveButton({ aid, className = "", onImage = false }: { aid: stri
   );
 }
 
-/** 홈·탐색·아카이브 "저장한 글"에서 쓰는 글 카드. 왼쪽에 한글 제목·영어 제목과 그 아래 출처·저장 책갈피를 묶고, 오른쪽에 16:9 썸네일. */
+/** 홈·탐색·아카이브 "저장한 글"에서 쓰는 글 카드. 오른쪽에 16:9 썸네일. 출처·책갈피 줄은 휴대폰에서 카드 폭 전체, 768px 이상에서 제목 아래 왼쪽 묶음. */
 export function ArticleRow({
   a,
   position,
@@ -63,23 +63,23 @@ export function ArticleRow({
     // PC(md~): hover 하면 썸네일 이미지만 커지고(ArticleThumb), 누르는 순간 98%로 줄어 눌림을 알린다.
     <div className="group/article md:transition-transform md:duration-150 md:ease-[cubic-bezier(0.23,1,0.32,1)] md:active:scale-[0.98] motion-reduce:transform-none">
       {position > 0 && <div aria-hidden="true" className="mx-6 h-px bg-panel" />}
-      <div className="flex items-start gap-4 px-6 py-6">
-        <div className="flex min-w-0 flex-1 flex-col gap-3.5">
-          <Link href={href} onClick={open} className="flex flex-col gap-1.5 text-left text-pd-ink no-underline">
-            <span className="text-title-md font-semibold tracking-body">{a.titleKo}</span>
-            <span lang="en" className="text-body-md leading-6 tracking-body text-pd-ink-muted">
-              {a.titleEn}
-            </span>
-          </Link>
-          <div className="flex h-6 items-center justify-between gap-3">
-            <SourceLine a={a} />
-            <SaveButton aid={a.id} className="-my-2.5 -mr-2.5" />
-          </div>
-        </div>
+      {/* 휴대폰: [제목 | 썸네일] 아래에 출처·책갈피 줄이 카드 폭을 채운다(책갈피는 카드 오른쪽 아래).
+          768px~: 제목과 출처·책갈피를 왼쪽 한 묶음으로, 썸네일과 32px 띄워 두 덩어리로 나눈다. */}
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-3.5 px-6 py-6 md:gap-x-8">
+        <Link href={href} onClick={open} className="flex flex-col gap-1.5 text-left text-pd-ink no-underline">
+          <span className="text-title-md font-semibold tracking-body">{a.titleKo}</span>
+          <span lang="en" className="text-body-md leading-6 tracking-body text-pd-ink-muted">
+            {a.titleEn}
+          </span>
+        </Link>
         {/* 오른쪽 16:9 썸네일. 모바일 112×63px, 768px~ 160×90px. 제목 링크와 같은 곳으로 가서 스크린 리더·탭 순서에서는 뺀다 */}
-        <Link href={href} onClick={open} tabIndex={-1} aria-hidden="true" className="mt-1 shrink-0">
+        <Link href={href} onClick={open} tabIndex={-1} aria-hidden="true" className="mt-1 md:row-span-2">
           <ArticleThumb a={a} className="w-28 rounded-panel md:w-40" />
         </Link>
+        <div className="col-span-2 flex h-6 items-center justify-between gap-3 md:col-span-1">
+          <SourceLine a={a} />
+          <SaveButton aid={a.id} className="-my-2.5 -mr-2.5" />
+        </div>
       </div>
     </div>
   );
