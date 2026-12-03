@@ -23,7 +23,7 @@ export function SourceLine({ a, large = false }: { a: Article; large?: boolean }
 }
 
 /** 글 저장 책갈피. 저장하면 브랜드 초록으로 채운다. 눈에 보이는 크기는 24px, 누르는 영역은 44px. */
-export function SaveButton({ aid, className = "" }: { aid: string; className?: string }) {
+export function SaveButton({ aid, className = "", onImage = false }: { aid: string; className?: string; onImage?: boolean }) {
   const { savedA, toggleA } = useStore();
   const saved = !!savedA[aid];
   return (
@@ -35,7 +35,14 @@ export function SaveButton({ aid, className = "" }: { aid: string; className?: s
         saved ? "text-brand" : "text-pd-icon"
       } ${className}`}
     >
-      <IconBookmark filled={saved} size={20} />
+      {onImage ? (
+        // 썸네일 위에 올리는 모양: 흰 원 40px 안에 24px 아이콘(목록 카드는 20px)
+        <span className="flex size-10 items-center justify-center rounded-full bg-surface">
+          <IconBookmark filled={saved} size={24} />
+        </span>
+      ) : (
+        <IconBookmark filled={saved} size={20} />
+      )}
     </button>
   );
 }
