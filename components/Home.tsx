@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { TOPICS, lib } from "@/lib/content";
 import { articleProps, track } from "@/lib/analytics";
 import type { Article, TopicKey } from "@/lib/types";
@@ -55,20 +55,10 @@ export function Home() {
   const router = useRouter();
   // 처음에는 첫 번째 칩이 선택돼 있다
   const [topic, setTopic] = useState<TopicKey>(TOPICS[0][0]);
-  const [slide, setSlide] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
 
   const latest = [...lib.arts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, HERO_COUNT);
   const inTopic = lib.arts.filter((a) => a.topic === topic).sort((a, b) => b.date.localeCompare(a.date));
   const shown = inTopic.slice(0, TOPIC_LIMIT);
-
-  const onScroll = () => {
-    const el = trackRef.current;
-    const first = el?.firstElementChild as HTMLElement | null;
-    if (!el || !first) return;
-    // 카드 폭 + 카드 사이 간격(12px)만큼 넘기면 한 장
-    setSlide(Math.round(el.scrollLeft / (first.offsetWidth + 12)));
-  };
 
   const pick = (next: TopicKey) => {
     track("Feed Filter Selected", { topic: next, entry_point: "home" });
@@ -82,18 +72,11 @@ export function Home() {
       </h2>
       <section aria-labelledby="home-new" className="flex flex-col gap-1 py-2">
         {/* 좌우 여백 24px 안에서 카드 한 장 폭으로 넘기고, 다음 카드의 끝이 12px쯤 보인다 */}
-        <div ref={trackRef} onScroll={onScroll} className="ns flex scroll-px-6 snap-x snap-mandatory gap-3 overflow-x-auto px-6">
+        <div className="ns flex scroll-px-6 snap-x snap-mandatory gap-3 overflow-x-auto px-6">
           {latest.map((a, i) => (
             <HeroCard key={a.id} a={a} position={i} />
           ))}
         </div>
-        {latest.length > 1 && (
-          <div className="flex items-center justify-center gap-2 pt-3 pb-2" aria-hidden="true">
-            {latest.map((a, i) => (
-              <span key={a.id} className={`size-2 rounded-full ${i === slide ? "bg-pd-ink-muted" : "bg-border-strong"}`} />
-            ))}
-          </div>
-        )}
       </section>
 
       <ReviewBanner />
