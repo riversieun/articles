@@ -28,9 +28,13 @@ function HeroCard({ a, position }: { a: Article; position: number }) {
   const open = () => track("Article Opened", { ...articleProps(a.id), entry_point: "home_new", position });
   return (
     <div className="group/article flex w-full shrink-0 snap-start flex-col gap-4">
-      <Link href={href} onClick={open} tabIndex={-1} aria-hidden="true">
-        <ArticleThumb a={a} className="w-full rounded-hero" />
-      </Link>
+      <div className="relative">
+        <Link href={href} onClick={open} tabIndex={-1} aria-hidden="true">
+          <ArticleThumb a={a} className="w-full rounded-hero" />
+        </Link>
+        {/* 저장은 썸네일 오른쪽 위(안쪽 8px, 누르는 영역 44px) */}
+        <SaveButton aid={a.id} onImage className="absolute top-2 right-2" />
+      </div>
       <div className="flex flex-col gap-3.5">
         <Link href={href} onClick={open} className="flex flex-col gap-1.5 text-left text-pd-ink-soft no-underline">
           <span className="text-title-md font-semibold tracking-body">{a.titleKo}</span>
@@ -38,10 +42,7 @@ function HeroCard({ a, position }: { a: Article; position: number }) {
             {a.titleEn}
           </span>
         </Link>
-        <div className="flex h-6 items-center justify-between gap-3">
-          <SourceLine a={a} />
-          <SaveButton aid={a.id} className="-my-2.5 -mr-2.5" />
-        </div>
+        <SourceLine a={a} />
       </div>
     </div>
   );
@@ -56,7 +57,10 @@ export function Home() {
   // 처음에는 첫 번째 칩이 선택돼 있다
   const [topic, setTopic] = useState<TopicKey>(TOPICS[0][0]);
 
-  const latest = [...lib.arts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, HERO_COUNT);
+  // 썸네일이 있는 글을 앞에 둔다. 운영에서는 모든 글이 실제 글이라 날짜순 그대로이고, 개발 서버에서만 빈 칸인 더미 글이 뒤로 간다.
+  const latest = [...lib.arts]
+    .sort((a, b) => Number(!!b.thumb) - Number(!!a.thumb) || b.date.localeCompare(a.date))
+    .slice(0, HERO_COUNT);
   const inTopic = lib.arts.filter((a) => a.topic === topic).sort((a, b) => b.date.localeCompare(a.date));
   const shown = inTopic.slice(0, TOPIC_LIMIT);
 
@@ -70,9 +74,9 @@ export function Home() {
       <h2 id="home-new" className="m-0 px-6 pt-6 pb-3 text-heading font-bold tracking-display text-pd-ink">
         새로 등록된 글
       </h2>
-      <section aria-labelledby="home-new" className="flex flex-col gap-1 py-2">
+      <section aria-labelledby="home-new" className="flex flex-col gap-1 pt-2 pb-6 md:pb-8">
         {/* 좌우 여백 24px 안에서 카드 한 장 폭으로 넘기고, 다음 카드의 끝이 12px쯤 보인다 */}
-        <div className="ns flex scroll-px-6 snap-x snap-mandatory gap-3 overflow-x-auto px-6">
+        <div className="ns flex scroll-px-6 snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain px-6">
           {latest.map((a, i) => (
             <HeroCard key={a.id} a={a} position={i} />
           ))}
