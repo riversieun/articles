@@ -67,7 +67,8 @@ export function ArticleRow({
           768px~: 제목과 출처·책갈피를 왼쪽 한 묶음으로, 썸네일과 32px 띄워 두 덩어리로 나눈다. */}
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-3.5 px-6 py-6 md:gap-x-8">
         <Link href={href} onClick={open} className="flex flex-col gap-1.5 text-left text-pd-ink no-underline">
-          <span className="text-title-md font-semibold tracking-body">{a.titleKo}</span>
+          {/* 휴대폰 18px, 768px~ 20px */}
+          <span className="text-title-sm font-semibold tracking-body md:text-title-md">{a.titleKo}</span>
           <span lang="en" className="text-body-md leading-6 tracking-body text-pd-ink-muted">
             {a.titleEn}
           </span>
