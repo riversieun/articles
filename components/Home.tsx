@@ -28,13 +28,9 @@ function HeroCard({ a, position }: { a: Article; position: number }) {
   const open = () => track("Article Opened", { ...articleProps(a.id), entry_point: "home_new", position });
   return (
     <div className="group/article flex w-full shrink-0 snap-start flex-col gap-4">
-      <div className="relative">
-        <Link href={href} onClick={open} tabIndex={-1} aria-hidden="true">
-          <ArticleThumb a={a} className="w-full rounded-hero" />
-        </Link>
-        {/* 저장은 썸네일 오른쪽 위(안쪽 8px, 누르는 영역 44px) */}
-        <SaveButton aid={a.id} onImage className="absolute top-2 right-2" />
-      </div>
+      <Link href={href} onClick={open} tabIndex={-1} aria-hidden="true">
+        <ArticleThumb a={a} className="w-full rounded-hero" />
+      </Link>
       <div className="flex flex-col gap-3.5">
         <Link href={href} onClick={open} className="flex flex-col gap-1.5 text-left text-pd-ink-soft no-underline">
           <span className="text-title-md font-semibold tracking-body">{a.titleKo}</span>
@@ -42,7 +38,10 @@ function HeroCard({ a, position }: { a: Article; position: number }) {
             {a.titleEn}
           </span>
         </Link>
-        <SourceLine a={a} />
+        <div className="flex h-6 items-center justify-between gap-3">
+          <SourceLine a={a} />
+          <SaveButton aid={a.id} className="-my-2.5 -mr-2.5" />
+        </div>
       </div>
     </div>
   );
