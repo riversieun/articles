@@ -31,7 +31,7 @@
 |---|---|---|---|
 | Page View | 화면(경로)이 바뀔 때. 로그인 상태를 읽은 뒤부터 보냄 | `path`, `article_id`(글 화면만) | `components/Analytics.tsx` |
 | Feed Filter Selected | 주제 필터 칩 선택. 탐색 탭(`Feed`)과 홈의 "주제별 보기"(`Home`) 두 곳에서 보냄 | `topic` (`all` · `process` · `collab` · `ux` · `system`), `entry_point`(홈에서 보낼 때만 `home`) | `components/Feed.tsx`, `components/Home.tsx` |
-| Home Banner Clicked | 홈의 사용 후기 배너 클릭(`NEXT_PUBLIC_REVIEW_URL`이 있을 때만 링크). 설문이 서비스 안으로 들어오면 `Review Survey Started`가 대신한다 | `banner` (`review`) | `components/ReviewBanner.tsx` |
+| Home Banner Clicked | 홈의 사용 후기 배너 클릭(서비스 안 설문 `/review`로 이동). 설문 진입 자체는 `Review Survey Started`로 센다 | `banner` (`review`) | `components/ReviewBanner.tsx` |
 | Archive Filter Selected | 아카이브 필터 칩 선택(같은 칩을 다시 누르면 보내지 않음) | `filter` (`thoughts` · `articles`)  ← v2 아카이브는 "저장한 아티클"·"내 생각" 두 칩 | `app/(tabs)/archive/page.tsx` |
 | **Article Opened** | 목록·카드에서 글을 눌러 상세로 들어갈 때 | `article_id`, `source`, `content_type`, `entry_point`, `position` | `ArticleRow`, 아카이브 |
 
@@ -78,16 +78,23 @@
 
 내 생각·코멘트를 수정할 때(`Note Edited`)와 하이라이트·글 저장을 해제할 때(`on: false`)는 **스낵바가 뜨지 않지만** 이벤트는 그대로 보낸다. 삭제 확인 다이얼로그에서 취소하면 삭제 이벤트를 보내지 않는다.
 
-### 후기 설문 (구현 예정)
+### 후기 설문
 
-설문이 서비스 안 폼이 되면 아래 이벤트를 `Home Banner Clicked` 대신 쓴다. **답변 내용과 휴대폰 번호는 속성에 넣지 않는다.** 응답 자체는 Supabase(`review_responses`)에 저장한다.
+홈 배너 → `/review`(시작 화면 → 질문 → 추첨 응모 → 완료). 코드: `components/review/ReviewSurvey.tsx`. **답변 내용과 휴대폰 번호는 속성에 넣지 않는다.** 응답 자체는 Supabase(`review_responses`, 응모 번호는 `review_prize_entries`)에 저장한다. 설문 안 "다시 보기" 시트(iframe)에 띄운 탐색·본문 화면은 수집하지 않는다(`onUntrackedPath`가 iframe이면 제외).
 
 | 이벤트 | 발생 시점 | 속성 |
 |---|---|---|
-| Review Survey Started | 배너를 눌러 설문에 들어갈 때 | 없음 |
-| Review Survey Step Completed | 단계를 넘길 때 | `step`(1부터), `total_steps` |
-| Review Survey Abandoned | 제출 없이 닫을 때 | `last_step` |
-| Review Survey Submitted | 제출 | `entered_draw`(경품 응모 여부, true/false) |
+| Review Survey Started | 시작 화면에서 "사용 후기 남기러 가기"를 누를 때 | `resumed`(중간 저장된 답으로 이어 하면 true) |
+| Review Survey Deferred | 시작 화면에서 "아티클 읽고 올게요"를 누를 때 | `to`(`explore`) |
+| Review Survey Step Completed | 질문 하나를 넘길 때 | `step`(지금 경로에서 몇 번째, 1부터), `step_id`(`q3`, `q1` 등 질문 ID), `total_steps`(지금 답 기준 예상 질문 수, 10 또는 12), `skipped`(주관식 q6을 건너뛰면 true) |
+| Review Survey Feature Preview Opened | q3·q4·q5의 "다시 보기"로 실제 화면 시트를 열 때 | `step_id`, `preview`(`filter` \| `article`) |
+| Review Survey Consent Viewed | 응모 화면에서 개인정보 수집·이용 동의 시트를 열 때 | 없음 |
+| Review Survey Abandoned | 질문·응모 화면에서 닫기 → "그만두기" | `last_step`(그만둔 위치, 응모 화면이면 `total_steps`+1), `step_id`(질문 ID 또는 `contact`) |
+| Review Survey Submitted | 제출(응모하고 제출 / 응모 없이 제출) | `entered_draw`(경품 응모 여부, true/false), `total_steps` |
+
+- 질문 순서는 핵심 기능(q3~q6) → 가치(q1·q2) → 나에 대해(q7~q10_3). `step`은 순서 기준, `step_id`는 질문 기준이라 질문별 이탈은 `step_id`로 본다.
+- q10_1에서 "관심이 없어요"를 고르면 q10_2·q10_3 없이 응모 화면으로 가서 `total_steps`가 10이 된다.
+- 응답 표의 `answers.version`(지금 `v4-261208`)으로 설문 버전을 구분한다.
 
 ## 삭제 예정 이벤트 (하이라이트·코멘트 제거 시)
 
@@ -161,7 +168,7 @@ v2 디자인에서 하이라이트·코멘트를 없애기로 했다. 코드(`li
 
 - 위에 정의한 모든 이벤트는 `track()` 한 번으로 같은 이름·속성으로 두 도구에 전송된다. Amplitude는 `flushQueueSize: 1`이라 이벤트마다 바로 보낸다.
 - Amplitude는 자동 수집(autocapture)도 켜 둠: 페이지뷰(`[Amplitude] Page Viewed`), 세션, 폼 입력, 파일 다운로드, 클릭(`elementInteractions: true`, `[Amplitude] Element Clicked`). Mixpanel에는 자동 수집이 없다.
-- **후기 설문의 휴대폰 번호 입력란은 자동 수집에서 제외해야 한다.** `formInteractions`·`elementInteractions`가 입력란 이름·값을 보낼 수 있으므로, 설문 화면(경로)을 `UNTRACKED_PATH`에 넣거나 입력란에 `data-amp-mask`(마스킹)를 건다. 설문 답변 본문과 번호는 `track()` 속성에도 넣지 않는다. 설문 구현 때 확인한다.
+- **후기 설문의 휴대폰 번호 입력란은 자동 수집에서 마스킹한다.** `formInteractions`·`elementInteractions`가 입력란 값을 보낼 수 있어 입력란에 `data-amp-mask`를 걸어 두었다. 설문 답변 본문과 번호는 `track()` 속성에도 넣지 않는다.
 - 그래서 Amplitude에는 직접 정의한 `Page View`와 자동 수집 `[Amplitude] Page Viewed`가 둘 다 보인다. 분석할 때 하나만 기준으로 삼는다.
 - `is_guest`는 Amplitude에서 이벤트 속성이 아니라 **사용자 속성**이다. 차트에서 사용자 속성으로 필터/그룹하세요.
 
