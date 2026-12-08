@@ -9,7 +9,9 @@ let started = false;
 /** 분석에서 제외하는 경로. 디자인 시스템 페이지는 내부 확인용이라 집계하지 않는다. */
 const UNTRACKED_PATH = /^\/design-system(\/|$)/;
 const UNTRACKED_URL = /^https?:\/\/[^/]+\/design-system(\/|\?|#|$)/; // Amplitude 제외 목록은 전체 URL과 비교한다
-const onUntrackedPath = () => typeof window !== "undefined" && UNTRACKED_PATH.test(window.location.pathname);
+/** 제외 경로이거나, 설문의 "기능 다시 보기" 시트 안(iframe)에서 띄운 화면이면 수집하지 않는다 */
+const onUntrackedPath = () =>
+  typeof window !== "undefined" && (UNTRACKED_PATH.test(window.location.pathname) || window.self !== window.top);
 
 /** 로그인 진입 경로. Login Button Clicked / Login Completed 의 trigger 값. */
 export type LoginTrigger = "profile" | "backup_prompt";
