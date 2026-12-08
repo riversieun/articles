@@ -18,7 +18,7 @@ export function ReviewBanner() {
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="text-title-sm font-semibold tracking-body">크럼빗 사용 후기를 들려주세요</span>
         <span className="text-note tracking-body text-pd-ink-muted">
-          더 나은 서비스를 위해 의견을 듣고 싶어요. 추첨으로 커피 기프티콘 드려요 🎁
+          의견 주시면 추첨으로 커피 기프티콘 드려요 🎁
         </span>
       </span>
       {/* 일러스트는 원본(71.487×68) 비율 그대로 높이 62px */}
