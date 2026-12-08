@@ -113,7 +113,7 @@ export function ReviewSurvey() {
 
   const start = () => {
     track("Review Survey Started", { resumed: !!resume });
-    goTo(resume ?? "q1");
+    goTo(resume ?? QUESTIONS[0].id);
   };
 
   const quit = () => {

@@ -58,6 +58,8 @@ export type Article = {
   /** 화면에 그리는 순서 그대로의 문단·소제목 */
   blocks: Block[];
   min: number;
+  /** 원문이 공유용으로 내건 대표 이미지 주소(data/thumbnails.json). 못 찾았으면 null */
+  thumb: string | null;
 };
 
 /** 사용자가 남긴 기록. sid 가 비어 있으면 글 전체에 대한 "읽고 난 생각" */

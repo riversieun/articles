@@ -57,28 +57,6 @@ const OTHER = "기타 (직접 입력)";
 
 export const QUESTIONS: Question[] = [
   {
-    id: "q1",
-    section: "가치",
-    type: "single",
-    title: "crumbit을 더 이상 쓸 수 없다면, 어떨 것 같나요?",
-    opts: o("매우 아쉬울 것 같아요", "조금 아쉬울 것 같아요", "아쉽지 않을 것 같아요"),
-  },
-  {
-    id: "q2",
-    section: "가치",
-    type: "multi",
-    max: 3,
-    title: "어떤 순간에 crumbit이 가장 도움이 될 것 같나요?",
-    help: "최대 3개까지 고를 수 있어요.",
-    opts: o(
-      "해외 아티클의 핵심만 빠르게 얻고 싶을 때",
-      "영어 원문을 읽기 부담스러울 때",
-      "업무에 적용할 인사이트를 찾을 때",
-      "디자인 트렌드를 놓치고 싶지 않을 때",
-      "포트폴리오·면접을 준비할 때",
-    ),
-  },
-  {
     id: "q3",
     section: "핵심 기능",
     type: "single",
@@ -113,6 +91,28 @@ export const QUESTIONS: Question[] = [
     type: "text",
     title: "그 밖에 크럼빗을 사용하면서 아쉬웠던 점이나 바라는 점이 있다면 알려주세요",
     placeholder: "솔직한 피드백이 서비스 개선에 도움이 되니 편하게 말씀해주세요.",
+  },
+  {
+    id: "q1",
+    section: "가치",
+    type: "single",
+    title: "crumbit을 더 이상 쓸 수 없다면, 어떨 것 같나요?",
+    opts: o("매우 아쉬울 것 같아요", "조금 아쉬울 것 같아요", "아쉽지 않을 것 같아요"),
+  },
+  {
+    id: "q2",
+    section: "가치",
+    type: "multi",
+    max: 3,
+    title: "어떤 순간에 crumbit이 가장 도움이 될 것 같나요?",
+    help: "최대 3개까지 고를 수 있어요.",
+    opts: o(
+      "해외 아티클의 핵심만 빠르게 얻고 싶을 때",
+      "영어 원문을 읽기 부담스러울 때",
+      "업무에 적용할 인사이트를 찾을 때",
+      "디자인 트렌드를 놓치고 싶지 않을 때",
+      "포트폴리오·면접을 준비할 때",
+    ),
   },
   {
     id: "q7",
@@ -257,7 +257,7 @@ export function nextOf(id: string, a: Answers): string {
 /** 지금 답으로 예상되는 질문 경로(연락처 제외). 아직 답하지 않은 분기는 질문이 많은 쪽으로 본다. */
 export function pathOf(a: Answers): string[] {
   const out: string[] = [];
-  let id = "q1";
+  let id = QUESTIONS[0].id;
   while (id !== "contact") {
     out.push(id);
     id = id === "q10_1" && !a.q10_1 ? "q10_2" : nextOf(id, a);

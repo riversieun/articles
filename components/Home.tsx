@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { TOPICS, lib } from "@/lib/content";
 import { articleProps, track } from "@/lib/analytics";
 import type { Article, TopicKey } from "@/lib/types";
 import { Button } from "@/components/ui/button";
+import { ArticleThumb } from "./ArticleThumb";
 import { ArticleRow, SaveButton, SourceLine } from "./ArticleRow";
 import { EXPLORE_TOP_KEY } from "./Feed";
 import { ChipRow } from "./ChipRow";
@@ -18,22 +19,20 @@ const HERO_COUNT = 3;
 /** 주제별 보기에서 한 번에 보여주는 글 개수. 더 있으면 "더보기"로 탐색 탭에 보낸다. */
 const TOPIC_LIMIT = 3;
 
-/** 최신 등록 글 카드. 위쪽 가운데에 초록 빛이 번지는 면 위에 제목·출처를 올린다. 높이는 180px 이상, 안 여백 24px(Figma 홈 프레임). */
+/**
+ * 최신 등록 글 카드(Apple Music "New" 카드 방식). 위에 큰 16:9 썸네일(모서리 hero 20px), 아래에 제목·영어 제목, 그 아래 출처와 저장.
+ * 카드 면(배경)은 없고 이미지가 카드의 얼굴이다. 768px 이상에서 마우스를 올리면 이미지만 커진다(ArticleThumb).
+ */
 function HeroCard({ a, position }: { a: Article; position: number }) {
+  const href = `/contents/${a.id}`;
+  const open = () => track("Article Opened", { ...articleProps(a.id), entry_point: "home_new", position });
   return (
-    <div
-      className="flex min-h-45 w-full shrink-0 snap-start flex-col rounded-hero px-6 pt-6.5 pb-6"
-      style={{
-        backgroundImage:
-          "radial-gradient(ellipse 71.5% 91.8% at 50% -8.2%, var(--color-pd-glow) 0%, var(--color-pd-glow-mid) 36.058%, var(--color-pd-glow-soft) 57.059%, var(--color-pd-tint) 100%)",
-      }}
-    >
-      <div className="flex flex-1 flex-col justify-between gap-3.5">
-        <Link
-          href={`/contents/${a.id}`}
-          onClick={() => track("Article Opened", { ...articleProps(a.id), entry_point: "home_new", position })}
-          className="flex flex-col gap-1.5 text-left text-pd-ink-soft no-underline"
-        >
+    <div className="group/article flex w-full shrink-0 snap-start flex-col gap-4">
+      <Link href={href} onClick={open} tabIndex={-1} aria-hidden="true">
+        <ArticleThumb a={a} className="w-full rounded-hero" />
+      </Link>
+      <div className="flex flex-col gap-3.5">
+        <Link href={href} onClick={open} className="flex flex-col gap-1.5 text-left text-pd-ink-soft no-underline">
           <span className="text-title-md font-semibold tracking-body">{a.titleKo}</span>
           <span lang="en" className="text-body-md leading-6 tracking-body text-pd-ink-muted">
             {a.titleEn}
@@ -56,20 +55,13 @@ export function Home() {
   const router = useRouter();
   // 처음에는 첫 번째 칩이 선택돼 있다
   const [topic, setTopic] = useState<TopicKey>(TOPICS[0][0]);
-  const [slide, setSlide] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
 
-  const latest = [...lib.arts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, HERO_COUNT);
+  // 썸네일이 있는 글을 앞에 둔다. 운영에서는 모든 글이 실제 글이라 날짜순 그대로이고, 개발 서버에서만 빈 칸인 더미 글이 뒤로 간다.
+  const latest = [...lib.arts]
+    .sort((a, b) => Number(!!b.thumb) - Number(!!a.thumb) || b.date.localeCompare(a.date))
+    .slice(0, HERO_COUNT);
   const inTopic = lib.arts.filter((a) => a.topic === topic).sort((a, b) => b.date.localeCompare(a.date));
   const shown = inTopic.slice(0, TOPIC_LIMIT);
-
-  const onScroll = () => {
-    const el = trackRef.current;
-    const first = el?.firstElementChild as HTMLElement | null;
-    if (!el || !first) return;
-    // 카드 폭 + 카드 사이 간격(12px)만큼 넘기면 한 장
-    setSlide(Math.round(el.scrollLeft / (first.offsetWidth + 12)));
-  };
 
   const pick = (next: TopicKey) => {
     track("Feed Filter Selected", { topic: next, entry_point: "home" });
@@ -81,20 +73,13 @@ export function Home() {
       <h2 id="home-new" className="m-0 px-6 pt-6 pb-3 text-heading font-bold tracking-display text-pd-ink">
         새로 등록된 글
       </h2>
-      <section aria-labelledby="home-new" className="flex flex-col gap-1 py-2">
+      <section aria-labelledby="home-new" className="flex flex-col gap-1 pt-2 pb-6 md:pb-8">
         {/* 좌우 여백 24px 안에서 카드 한 장 폭으로 넘기고, 다음 카드의 끝이 12px쯤 보인다 */}
-        <div ref={trackRef} onScroll={onScroll} className="ns flex scroll-px-6 snap-x snap-mandatory gap-3 overflow-x-auto px-6">
+        <div className="ns flex scroll-px-6 snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain px-6">
           {latest.map((a, i) => (
             <HeroCard key={a.id} a={a} position={i} />
           ))}
         </div>
-        {latest.length > 1 && (
-          <div className="flex items-center justify-center gap-2 pt-3 pb-2" aria-hidden="true">
-            {latest.map((a, i) => (
-              <span key={a.id} className={`size-2 rounded-full ${i === slide ? "bg-pd-ink-muted" : "bg-border-strong"}`} />
-            ))}
-          </div>
-        )}
       </section>
 
       <ReviewBanner />

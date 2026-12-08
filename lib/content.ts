@@ -1,4 +1,5 @@
 import { RAW } from "@/data/raw";
+import THUMBS from "@/data/thumbnails.json";
 import type { Article, Block, Sentence, SourceKey, TopicKey } from "./types";
 
 /** 제목에서 소문자로 두는 짧은 관사·접속사·전치사 (맨 앞·맨 뒤 단어는 예외) */
@@ -69,6 +70,7 @@ function parse() {
       paras,
       blocks,
       min: Math.max(1, Math.ceil(words / 70)),
+      thumb: (THUMBS as Record<string, { src: string | null }>)[r.id]?.src ?? null,
     };
     arts.push(art);
     byId[r.id] = art;
