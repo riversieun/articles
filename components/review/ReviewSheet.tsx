@@ -170,14 +170,15 @@ export function ReviewSheet({
           shown ? "translate-y-0" : "translate-y-full",
         )}
       >
-        {/* 끌 수 있는 머리: 핸들 막대(36×4)는 가운데, 닫기 버튼(44×44)은 오른쪽 */}
+        {/* 끌 수 있는 머리: 핸들 막대(36×4)는 가운데. 닫기 버튼은 누름 영역 44px, 아이콘 20px(pd-icon)이고
+            아이콘 오른쪽 끝이 본문 여백(24px)과 맞도록 right-3(12) + 버튼 안 여백 12. 누르면 pd-chip 원이 깔린다 */}
         <div
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onUp}
           aria-label="끌어서 시트 높이 조절"
-          className="relative flex h-11 shrink-0 cursor-grab touch-none items-start justify-center pt-3 active:cursor-grabbing"
+          className="relative flex h-12 shrink-0 cursor-grab touch-none items-start justify-center pt-3 active:cursor-grabbing"
         >
           <span aria-hidden="true" className="h-1 w-9 rounded-full bg-pd-line" />
           <button
@@ -185,9 +186,9 @@ export function ReviewSheet({
             aria-label="닫기"
             onPointerDown={(e) => e.stopPropagation()}
             onClick={onClose}
-            className="absolute top-0 right-1 flex size-11 items-center justify-center border-0 bg-transparent p-0 text-on-surface"
+            className="absolute top-1 right-3 flex size-11 items-center justify-center rounded-full border-0 bg-transparent p-0 text-pd-icon transition-[background-color,transform] duration-150 ease-out active:scale-95 active:bg-pd-chip motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-pd-chip"
           >
-            <IconClose />
+            <IconClose size={20} />
           </button>
         </div>
         <div className={cn("flex min-h-0 flex-1 flex-col overflow-y-auto", bare ? "" : "gap-4 px-6 pb-4")}>

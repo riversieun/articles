@@ -102,7 +102,7 @@ export const QUESTIONS: Question[] = [
     id: "q5",
     section: "핵심 기능",
     type: "single",
-    title: "아티클 본문 구성(길이·내용)은 어땠나요?",
+    title: "아티클 본문의 길이와 내용은 어땠나요?",
     preview: { kind: "article", label: "본문 다시 보기" },
     opts: o("딱 좋아요", "더 자세했으면 좋겠어요", "더 짧았으면 좋겠어요"),
     input: { label: "본문에 더 있었으면 하는 내용이나 기능이 있다면 적어 주세요 (선택)", placeholder: "예) 원문 전체 번역, 관련 아티클" },

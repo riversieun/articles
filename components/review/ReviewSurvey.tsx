@@ -321,7 +321,7 @@ export function ReviewSurvey() {
 
         {q.input && (
           <div className="mt-5 flex flex-col gap-2">
-            <label htmlFor={`t-${q.id}`} className="text-label-md font-semibold text-pd-ink">
+            <label htmlFor={`t-${q.id}`} className="text-body-md font-semibold text-pd-ink">
               {q.input.label}
             </label>
             <TextField id={`t-${q.id}`} value={text} placeholder={q.input.placeholder} onChange={(x) => setText(`${q.id}_text`, x)} />
@@ -366,7 +366,8 @@ export function ReviewSurvey() {
           </h1>
           <p className="m-0 text-body-md text-on-surface-muted">휴대폰 번호는 기프티콘 발송 후 바로 삭제해요.</p>
         </div>
-        <div className="flex flex-col gap-2">
+        {/* 타이틀 ↔ 번호 40px(gap 20 + 20), 번호 ↔ 동의 12px(gap 20 - 8) */}
+        <div className="mt-5 flex flex-col gap-2">
           <label htmlFor="review-phone" className="text-label-md font-semibold text-pd-ink">
             휴대폰 번호
           </label>
@@ -389,7 +390,7 @@ export function ReviewSurvey() {
             </p>
           )}
         </div>
-        <div className="flex items-center gap-3 py-1 pr-1">
+        <div className="-mt-2 flex items-center gap-3 py-1 pr-1">
           <button
             type="button"
             role="checkbox"
@@ -445,7 +446,7 @@ export function ReviewSurvey() {
           {already && !entered ? "이미 응답해 주셨어요" : "응답해 주셔서 감사합니다"}
         </h1>
         <p className="m-0 text-body-md text-on-surface-muted">
-          추첨 결과는 12월 11일(금)에
+          추첨 결과는 12월 18일(금)에
           <br />
           당첨자에게 개별 연락 드려요.
         </p>
@@ -491,9 +492,7 @@ export function ReviewSurvey() {
         }
       >
         <h2 id="sheet-terms" className="m-0 text-headline font-bold tracking-headline text-pd-ink">
-          기프티콘 추첨을 위해
-          <br />
-          휴대폰 번호를 받아요
+          추첨을 위해 동의해주세요
         </h2>
         <dl className="m-0 grid grid-cols-[72px_1fr] gap-x-3 gap-y-3 text-body-sm">
           <dt className="text-on-surface-muted">수집 항목</dt>
@@ -510,7 +509,7 @@ export function ReviewSurvey() {
           <DialogHeader className="gap-2.5">
             <DialogTitle className="text-headline font-bold tracking-headline">설문을 그만둘까요?</DialogTitle>
             <DialogDescription className="text-body-md text-on-surface-muted">
-              지금 나가면 추첨에 응모되지 않아요. 답한 내용은 이 기기에 남아 있어 다시 들어오면 이어서 할 수 있어요.
+              답한 내용은 이 기기에 남아 있어 다시 들어오면 이어서 할 수 있어요.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="flex-row">
@@ -518,7 +517,7 @@ export function ReviewSurvey() {
               그만두기
             </Button>
             <Button size="lg" onClick={() => setQuitOpen(false)} className="h-12 flex-1">
-              계속 답하기
+              설문 계속하기
             </Button>
           </DialogFooter>
         </DialogContent>
