@@ -6,6 +6,7 @@ colors:
   primary: "#1E1E28"
   on-primary: "#FFFFFF"
   accent: "#3FE2AA"
+  accent-hover: "#35D09B"
   accent-strong: "#008759"
   accent-tint: "#D5F7EC"
   accent-soft: "#A6EDD5"
@@ -257,6 +258,7 @@ components:
 
 - **Primary (#1E1E28):** 글자와 기본 버튼의 검정(순검정이 아니라 남색 기운이 도는 검정, 2026-11-23 피그마 기준). 화면에서 가장 무게 있는 색이다.
 - **Accent (#3FE2AA):** 브랜드 초록(redesign v2에서 예전 라임 #D9F25C 자리를 대신함). 서비스의 시그니처 강조색으로, 핵심 행동 버튼(`variant="accent"`)·저장(북마크) 켜짐·앱 바 로고의 별·프로필 이니셜 원에 쓴다(아티클 읽기 진행 바는 중성색). 위에 올리는 글자는 반드시 `on-accent`(검정)를 쓴다. CSS 토큰은 `--color-brand`(`bg-brand`, `text-brand`).
+- **Accent-hover (#35D09B):** `accent` 버튼에 마우스를 올렸을 때(hover)의 배경. `accent`보다 한 톤 어둡다(밝아지면 비활성처럼 보여서 어두운 쪽으로 정함). CSS 토큰은 `--color-brand-hover`(`bg-brand-hover`). `variant="accent"`에 이미 들어 있어 따로 붙이지 않는다.
 - **Accent-strong (#008759) / Accent-tint (#D5F7EC) / Accent-soft (#A6EDD5):** 초록의 보조 단계. `accent-strong`은 연한 초록 면 위의 글자(주제 뱃지), `accent-tint`는 주제 뱃지 배경, `accent-soft`는 번호·인용선·불릿 같은 장식이다. CSS 토큰은 `brand-strong`·`brand-tint`·`brand-soft`.
 - **Accent-sub (#E7E0FF), Accent-sub-strong (#CBBCFF):** 연보라. 초록과 겹치지 않는 보조 구분용으로만 쓴다. 사용자가 하이라이트한 문장은 `accent-sub`, 코멘트 말풍선은 `accent-sub-strong`.
 - **Surface (#FFFFFF) / Surface-muted (#F4F4F6):** 페이지와 팝업은 흰색, 그 위의 카드·주제 뱃지·보조 버튼·구획 배경은 연회색.
@@ -365,7 +367,7 @@ components:
 
 shadcn 컴포넌트는 `components/ui`에, 서비스 전용 조합은 `components/`에 있다. 새로 만들기 전에 먼저 여기서 찾는다.
 
-- **Button:** `variant` 7종(`default`, `outline`, `secondary`, `ghost`, `destructive`, `link`, `accent`)과 `size` 4종(`xs`, `sm`, `default`, `lg`) + 아이콘 버튼. 글자는 `label-md`. `default`는 검정(`primary`), `outline`은 연한 회색 테두리, `accent`는 브랜드 초록 배경 + 검정 글자, `destructive`는 옅은 빨강 배경 + 빨강 글자다. 초록 버튼은 `bg-brand`를 직접 붙이지 말고 `variant="accent"`를 쓴다.
+- **Button:** `variant` 7종(`default`, `outline`, `secondary`, `ghost`, `destructive`, `link`, `accent`)과 `size` 4종(`xs`, `sm`, `default`, `lg`) + 아이콘 버튼. 글자는 `label-md`. `default`는 검정(`primary`), `outline`은 연한 회색 테두리, `accent`는 브랜드 초록 배경 + 검정 글자(hover 시 `accent-hover`로 한 톤 어두워짐), `destructive`는 옅은 빨강 배경 + 빨강 글자다. 초록 버튼은 `bg-brand`를 직접 붙이지 말고 `variant="accent"`를 쓴다.
 - **Filter chip:** 8px 모서리(`md`). 홈·탐색·아카이브가 모두 같은 값을 쓴다. 선택되면 `pd-ink` 면 + 흰 글자 600, 선택 안 되면 `pd-chip` 면 + `pd-ink-muted` 글자 400. 글자는 15px / 줄 높이 24px(`text-note leading-6`). 칩을 감싼 줄은 위 8px·아래 4px 여백(`pt-2 pb-1`)이고 가로로 스크롤되며 스크롤바는 숨긴다. 홈·탐색·아카이브가 같은 컴포넌트를 쓴다. 탐색 탭은 맨 앞에 "최신"(전체) 칩이 있다.
 - **Textarea:** 흰 배경, `border-strong` 테두리, `xl` 모서리. 포커스되면 바깥 링 없이 테두리만 `primary`로 바뀐다. placeholder는 `label`(#7F7F8A). 피드백·내 생각·코멘트 입력이 모두 이것을 쓴다.
 - **Topic tag(주제 표시):** 아티클 상세 머리의 주제 라벨. 모서리 8px(`md`), 안 여백 위아래 6px·좌우 10px, `accent-tint` 배경 + `accent-strong` 글자 `body-sm` 500. 누르는 요소가 아니다. (shadcn `Badge`와는 별개)

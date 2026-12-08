@@ -287,6 +287,17 @@ export async function sendFeedbackRemote(kind: string, body: string) {
   if (error) throw new Error(error.message);
 }
 
+/**
+ * 후기 설문 제출(0003_review_survey.sql 의 submit_review). 답변과 (응모했으면) 휴대폰 번호를 한 번에 보낸다.
+ * 번호는 숫자만(하이픈 없이). 이미 제출한 사용자면 false.
+ */
+export async function submitReviewRemote(answers: Record<string, unknown>, phone: string | null): Promise<boolean> {
+  await ensureUser();
+  const { data, error } = await supabase().rpc("submit_review", { p_answers: answers, p_phone: phone });
+  if (error) throw new Error(error.message);
+  return data === true;
+}
+
 /** 구글이 앱 안 브라우저(웹뷰)에서의 로그인을 막기 때문에 미리 알아본다. */
 export function inAppBrowserName(): string | null {
   if (typeof navigator === "undefined") return null;

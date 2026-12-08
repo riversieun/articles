@@ -59,6 +59,7 @@ function Group({ label, children }: { label: string; children: React.ReactNode }
 const COLORS: [name: string, hex: string, token: string, hint: string][] = [
   ["primary", "#1E1E28", "--ds-primary", "글자·기본 버튼"],
   ["accent", "#3FE2AA", "--ds-accent", "브랜드 초록. 저장·핵심 행동 (bg-brand)"],
+  ["accent-hover", "#35D09B", "--ds-accent-hover", "accent 버튼 hover. 한 톤 어둡게 (brand-hover)"],
   ["accent-strong", "#008759", "--ds-accent-strong", "연한 초록 면 위의 글자 (brand-strong)"],
   ["accent-tint", "#D5F7EC", "--ds-accent-tint", "주제 뱃지 배경 (brand-tint)"],
   ["accent-soft", "#A6EDD5", "--ds-accent-soft", "번호·인용선·불릿 장식 (brand-soft)"],

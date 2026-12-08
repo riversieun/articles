@@ -151,6 +151,7 @@
   /* DESIGN.md 토큰 중 shadcn과 이름이 겹치지 않는 것만 Tailwind 클래스로 연다 (bg-surface, text-on-surface-muted, bg-danger 등) */
   /* 브랜드 초록 (예전 라임 자리). bg-brand, text-brand-strong, bg-brand-tint, border-brand-soft */
   --color-brand: var(--ds-accent);
+  --color-brand-hover: var(--ds-accent-hover);
   --color-brand-strong: var(--ds-accent-strong);
   --color-brand-tint: var(--ds-accent-tint);
   --color-brand-soft: var(--ds-accent-soft);
@@ -254,6 +255,7 @@
   --ds-primary: #1e1e28;
   --ds-on-primary: #ffffff;
   --ds-accent: #3fe2aa; /* 브랜드 초록(예전 라임 #d9f25c 자리). Tailwind에서는 bg-brand / text-brand. shadcn의 --accent(호버 배경)와 다른 값이므로 섞지 않는다. */
+  --ds-accent-hover: #35d09b; /* accent 버튼 hover. 한 톤 어둡게 */
   --ds-accent-strong: #008759; /* 연한 초록 면 위의 글자(주제 뱃지, "새로 등록된 글") */
   --ds-accent-tint: #d5f7ec; /* 주제 뱃지 배경 */
   --ds-accent-soft: #a6edd5; /* 번호·인용선·불릿 같은 장식 */
