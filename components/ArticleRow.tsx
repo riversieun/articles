@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { articleProps, track } from "@/lib/analytics";
+import { trackArticleOpened } from "@/lib/analytics";
 import { SOURCE_LABEL, formatDate } from "@/lib/content";
 import { useStore } from "@/lib/store";
 import type { Article } from "@/lib/types";
@@ -58,7 +58,7 @@ export function ArticleRow({
   entryPoint?: string;
 }) {
   const href = `/contents/${a.id}`;
-  const open = () => track("Article Opened", { ...articleProps(a.id), entry_point: entryPoint, position });
+  const open = () => trackArticleOpened(a.id, entryPoint, position);
   return (
     // PC(md~): hover 하면 썸네일 이미지만 커지고(ArticleThumb), 누르는 순간 98%로 줄어 눌림을 알린다.
     <div className="group/article md:transition-transform md:duration-150 md:ease-[cubic-bezier(0.23,1,0.32,1)] md:active:scale-[0.98] motion-reduce:transform-none">

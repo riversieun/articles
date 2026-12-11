@@ -43,7 +43,7 @@ export default function MyPage() {
           {loggedIn ? (
             <>
               <ProfileAvatar size={80} />
-              <span className="max-w-full truncate text-body-md text-on-surface">{profile.email}</span>
+              <span data-amp-mask className="amp-mask max-w-full truncate text-body-md text-on-surface">{profile.email}</span>
             </>
           ) : (
             <>

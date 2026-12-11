@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { TOPICS, lib } from "@/lib/content";
-import { articleProps, track } from "@/lib/analytics";
+import { track, trackArticleOpened } from "@/lib/analytics";
 import type { Article, TopicKey } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { ArticleThumb } from "./ArticleThumb";
@@ -25,7 +25,7 @@ const TOPIC_LIMIT = 3;
  */
 function HeroCard({ a, position }: { a: Article; position: number }) {
   const href = `/contents/${a.id}`;
-  const open = () => track("Article Opened", { ...articleProps(a.id), entry_point: "home_new", position });
+  const open = () => trackArticleOpened(a.id, "home_new", position);
   return (
     <div className="group/article flex w-full shrink-0 snap-start flex-col gap-4">
       <Link href={href} onClick={open} tabIndex={-1} aria-hidden="true">

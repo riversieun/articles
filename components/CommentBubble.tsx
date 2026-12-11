@@ -30,7 +30,8 @@ export function CommentBubble({
         onClick={onToggle}
         aria-expanded={open}
         aria-label="코멘트 수정 또는 삭제"
-        className={cn(BUBBLE_CLASS, "pointer-events-auto border-0 text-left")}
+        data-amp-mask
+        className={cn(BUBBLE_CLASS, "amp-mask pointer-events-auto border-0 text-left")}
       >
         {text}
       </button>

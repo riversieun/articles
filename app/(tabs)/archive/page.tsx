@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { articleProps, track } from "@/lib/analytics";
+import { track, trackArticleOpened } from "@/lib/analytics";
 import { formatTimestamp, lib } from "@/lib/content";
 import { useStore } from "@/lib/store";
 import { ArticleRow } from "@/components/ArticleRow";
@@ -91,11 +91,11 @@ export default function ArchivePage() {
                     </button>
                   </div>
                 </div>
-                <p className="m-0 text-body-md leading-6 whitespace-pre-wrap wrap-anywhere text-pd-ink">{n.text}</p>
+                <p data-amp-mask className="amp-mask m-0 text-body-md leading-6 whitespace-pre-wrap wrap-anywhere text-pd-ink">{n.text}</p>
               </div>
               <Link
                 href={`/contents/${a.id}`}
-                onClick={() => track("Article Opened", { ...articleProps(a.id), entry_point: "archive", position: i })}
+                onClick={() => trackArticleOpened(a.id, "archive", i)}
                 className="flex items-start gap-1.5 rounded-panel bg-pd-tint p-4 text-left no-underline"
               >
                 <span className="flex min-w-0 flex-1 flex-col gap-1">

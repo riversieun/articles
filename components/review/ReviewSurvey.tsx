@@ -280,7 +280,7 @@ export function ReviewSurvey() {
         {q.type === "text" ? (
           <TextField id={`t-${q.id}`} value={text} placeholder={q.placeholder ?? ""} onChange={(x) => setText(`${q.id}_text`, x)} />
         ) : (
-          <div role={multi ? "group" : "radiogroup"} aria-label={q.title} className="flex flex-col gap-2">
+          <div role={multi ? "group" : "radiogroup"} aria-label={q.title} data-amp-mask className="amp-block flex flex-col gap-2">
             {opts.map((o) => {
               const on = multi ? Array.isArray(v) && v.includes(o.label) : v === o.label;
               return (
@@ -304,7 +304,7 @@ export function ReviewSurvey() {
               <h2 className="m-0 text-title-sm font-bold text-pd-ink">{follow.title}</h2>
               {follow.help && <p className="m-0 text-body-md text-on-surface-muted">{follow.help}</p>}
             </div>
-            <div role={follow.multi ? "group" : "radiogroup"} aria-label={follow.title} className="flex flex-col gap-2">
+            <div role={follow.multi ? "group" : "radiogroup"} aria-label={follow.title} data-amp-mask className="amp-block flex flex-col gap-2">
               {follow.opts.map((o) => {
                 const fv = a[follow.id];
                 const on = follow.multi ? Array.isArray(fv) && fv.includes(o.label) : fv === o.label;
@@ -631,7 +631,7 @@ function OptionRow({
 
 function TextField({ id, value, placeholder, onChange }: { id: string; value: string; placeholder: string; onChange: (v: string) => void }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div data-amp-mask className="amp-block flex flex-col gap-1">
       <Textarea id={id} rows={4} className="border-pd-line" maxLength={MAX_TEXT} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
       <span className="self-end text-caption text-on-surface-muted">
         {value.length}/{MAX_TEXT}

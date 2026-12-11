@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { articleProps, track } from "@/lib/analytics";
 import { useStore } from "@/lib/store";
 import { STAR_PATH } from "./icons";
 import "./rating-card.css";
@@ -33,6 +34,8 @@ export function RatingCard({ aid }: { aid: string }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [value, setValue] = useState(0);
   const touched = useRef(false);
+  const rootRef = useRef<HTMLElement>(null);
+  const viewedFor = useRef("");
 
   useEffect(() => {
     const next: Partial<Record<Phase, [Phase, number]>> = {
@@ -47,7 +50,26 @@ export function RatingCard({ aid }: { aid: string }) {
   }, [phase]);
 
   // 평가를 마친 글이거나 모션이 끝났으면 카드를 그리지 않는다. (저장된 기록은 불러온 뒤에야 알 수 있어서 ready 를 기다린다)
-  if (!ready || phase === "gone" || (!touched.current && rated[aid])) return null;
+  const hidden = !ready || phase === "gone" || (!touched.current && !!rated[aid]);
+
+  // 카드가 화면에 절반 이상 보이면 글당 한 번 Rating Card Viewed 를 보낸다. (별점 참여율의 분모. 이미 평가한 글은 카드가 안 보이니 세지 않는다)
+  useEffect(() => {
+    const el = rootRef.current;
+    if (hidden || !el || viewedFor.current === aid) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        viewedFor.current = aid;
+        track("Rating Card Viewed", articleProps(aid));
+        io.disconnect();
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hidden, aid]);
+
+  if (hidden) return null;
 
   const pick = (n: number) => {
     if (phase !== "idle") return;
@@ -60,7 +82,7 @@ export function RatingCard({ aid }: { aid: string }) {
   const done = phase === "done" || phase === "leaving";
 
   return (
-    <section aria-label="아티클 평가" className="rc-slot" data-phase={phase}>
+    <section ref={rootRef} aria-label="아티클 평가" className="rc-slot" data-phase={phase}>
       <div className="rc-slot-inner">
         <div className="flex items-center justify-center px-6 pt-5 pb-3">
           <div className="rc-card" data-phase={phase} data-done={done}>

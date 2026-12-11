@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const EMAIL = "crumbit.articles.official@gmail.com";
-const EFFECTIVE = "2026년 11월 16일";
+const EFFECTIVE = "2026년 12월 11일";
 
 const H2 = "m-0 text-body-md font-semibold text-on-surface";
 const P = "m-0 text-body-sm text-on-surface";
@@ -54,6 +54,10 @@ export default function PrivacyPage() {
             <li>임의로 만들어진 이용자 번호(이름·이메일과 연결되지 않는 무작위 번호)</li>
             <li>브라우저·기기 정보(운영체제, 브라우저 종류, 화면 크기, 언어), IP 주소, 접속 시각</li>
             <li>서비스 이용 기록: 방문한 화면, 읽은 글과 읽은 시간, 기능 사용 여부</li>
+            <li>
+              화면 이용 장면의 재현 기록: 화면에 보인 내용과 터치·클릭·스크롤. 입력란에 쓴 글, 내 생각, 후기 설문의 답변,
+              이메일 주소는 가린 채 기록합니다.
+            </li>
           </ul>
           <p className="m-0 text-body-sm font-medium text-on-surface">이용자가 직접 남기는 정보</p>
           <ul className={UL}>
@@ -94,6 +98,9 @@ export default function PrivacyPage() {
             <li>
               <b className="font-semibold">구글 로그인 이용자:</b> 계정을 삭제할 때까지 보관합니다. 프로필의 &ldquo;계정
               삭제&rdquo;를 누르면 계정과 기록이 삭제됩니다.
+            </li>
+            <li>
+              <b className="font-semibold">화면 이용 장면의 재현 기록:</b> 기록한 날부터 1개월 보관한 뒤 삭제됩니다.
             </li>
             <li>
               <b className="font-semibold">피드백:</b> 계정을 삭제해도 서비스 개선을 위해 의견 내용은 남을 수 있습니다. 이때

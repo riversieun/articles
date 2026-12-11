@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { setGuestState, track } from "@/lib/analytics";
+import { setGuestState, track, trackArticleViewed } from "@/lib/analytics";
 import { markNavigation } from "@/lib/nav";
 import { useStore } from "@/lib/store";
 
@@ -31,6 +31,9 @@ export function Analytics() {
     last.current = pathname;
     const m = pathname.match(/^\/contents\/([^/]+)/);
     track("Page View", { path: pathname, ...(m ? { article_id: decodeURIComponent(m[1]) } : {}) });
+    // 아티클 상세(요약 화면) 진입. 병기 읽기(/read)는 같은 글을 이어 보는 화면이라 세지 않는다.
+    // 로그인 상태 반영(위 effect) 뒤에 보내야 is_guest가 맞아서 컴포넌트가 아니라 여기서 보낸다.
+    if (m && /^\/contents\/[^/]+\/?$/.test(pathname)) trackArticleViewed(decodeURIComponent(m[1]));
   }, [pathname, ready]);
 
   return null;

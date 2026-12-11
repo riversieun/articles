@@ -16,6 +16,11 @@
 | 속성 | 값 | 설명 |
 |---|---|---|
 | `is_guest` | true / false | 로그인하지 않은 상태면 true. 로그인 상태가 바뀔 때마다 `setGuestState()`로 갱신하고, 이후 모든 이벤트에 붙는다. Mixpanel은 `register`(이벤트 속성), Amplitude는 사용자 속성으로 들어간다. |
+| `design_version` | `v2` | 디자인 버전. 모든 이벤트(Amplitude 자동 수집 포함)에 붙는다. **값이 없는 옛 데이터는 v1**이다. 디자인을 크게 바꾸면 `lib/analytics.ts`의 `DESIGN_VERSION`을 올린다. |
+| `env` | `production` · `preview` · `development` | 배포 환경. Vercel의 `NEXT_PUBLIC_VERCEL_ENV`를 읽고(프로젝트 설정 "Automatically expose System Environment Variables"가 켜져 있어야 함), 없으면 `next dev`일 때만 `development`, 그 밖에는 `production`으로 본다. Preview 트래픽이 운영 지표에 섞이지 않게 한다. |
+| `is_internal` | true / false | 운영자 본인 기기. 브라우저에서 주소 끝에 `?internal=1`을 붙여 한 번 열면 그 브라우저(localStorage `articles:is-internal`)에 남고, `?internal=0`으로 지운다. **브라우저와 주소(origin)마다 따로 켜야** 하므로 운영 주소·Preview 주소·시크릿 창에서 각각 한 번씩 연다. Amplitude에서는 사용자 속성으로도 들어가 코호트를 만들 수 있다. |
+
+세 속성은 초기화 때 한 번 정해 이후 바뀌지 않는다(`initAnalytics`). 대시보드는 `env=production`, `is_internal≠true`, `design_version=v2`로 거른다.
 
 글 단위 이벤트에는 `articleProps(aid)`로 아래 3개를 함께 붙인다. 값은 콘텐츠 데이터(`lib/content.ts`)에서 가져온다.
 
@@ -30,10 +35,11 @@
 | 이벤트 | 발생 시점 | 속성 | 코드 위치 |
 |---|---|---|---|
 | Page View | 화면(경로)이 바뀔 때. 로그인 상태를 읽은 뒤부터 보냄 | `path`, `article_id`(글 화면만) | `components/Analytics.tsx` |
-| Feed Filter Selected | 주제 필터 칩 선택. 탐색 탭(`Feed`)과 홈의 "주제별 보기"(`Home`) 두 곳에서 보냄 | `topic` (`all` · `process` · `collab` · `ux` · `system`), `entry_point`(홈에서 보낼 때만 `home`) | `components/Feed.tsx`, `components/Home.tsx` |
+| Feed Filter Selected | 주제 필터 칩 선택. 탐색 탭(`Feed`)과 홈의 "주제별 보기"(`Home`) 두 곳에서 보냄 | `topic` (`all` · `process` · `collab` · `ux` · `system` · `mindset`), `entry_point`(홈에서 보낼 때만 `home`) | `components/Feed.tsx`, `components/Home.tsx` |
 | Home Banner Clicked | 홈의 사용 후기 배너 클릭(서비스 안 설문 `/review`로 이동). 설문 진입 자체는 `Review Survey Started`로 센다 | `banner` (`review`) | `components/ReviewBanner.tsx` |
 | Archive Filter Selected | 아카이브 필터 칩 선택(같은 칩을 다시 누르면 보내지 않음) | `filter` (`thoughts` · `articles`)  ← v2 아카이브는 "저장한 아티클"·"내 생각" 두 칩 | `app/(tabs)/archive/page.tsx` |
-| **Article Opened** | 목록·카드에서 글을 눌러 상세로 들어갈 때 | `article_id`, `source`, `content_type`, `entry_point`, `position` | `ArticleRow`, 아카이브 |
+| **Article Opened** | 목록·카드에서 글을 눌러 상세로 들어갈 때. 목록을 거치지 않은 진입(링크로 바로 들어옴)은 잡히지 않는다 | `article_id`, `source`, `content_type`, `entry_point`, `position` | `trackArticleOpened()` (`ArticleRow`, `Home`, 아카이브) |
+| **Article Viewed** | 아티클 상세(요약 화면)에 들어올 때. `Page View` 직후에 보낸다. 병기 읽기(`/read`)는 세지 않는다. "글을 본 사람"의 기준 이벤트 | `article_id`, `source`, `content_type`, `entry_point`(아래 표 + `direct`), `position`(목록에서 열었을 때만) | `components/Analytics.tsx` (`trackArticleViewed`) |
 
 `Article Opened`의 `entry_point`와 `position`(목록에서 0부터 센 순서):
 
@@ -45,11 +51,13 @@
 | `archive` | 아카이브 "내 생각" 필터의 글 제목 영역 | 그 필터에 보이는 글 그룹의 순서 |
 | `saved` | 아카이브 "저장한 아티클" 필터의 글 카드 | 저장한 글 목록의 순서 |
 
+`Article Viewed`의 `entry_point`는 위 값에 더해 **`direct`**(목록을 거치지 않고 링크로 바로 들어옴)가 있다. 목록에서 열 때 `trackArticleOpened()`가 글별 진입 경로를 이 탭의 `sessionStorage`(`articles:article-entry`)에 남기고, 상세가 이를 읽는다. 같은 탭에서 그 글을 새로고침하거나 뒤로 가기로 다시 열면 처음 진입 경로가 그대로 붙는다(`direct`가 늘지 않게 한 선택). 같은 탭에서 이미 목록으로 열어 본 글의 링크를 다시 붙여 넣으면 `direct`가 아니라 그때의 경로로 잡힌다. 유입 채널(SNS·검색)은 Amplitude 자동 수집의 UTM·referrer로 본다.
+
 ## 읽기
 
 | 이벤트 | 발생 시점 | 속성 | 코드 위치 |
 |---|---|---|---|
-| Article Read | 글을 떠나거나 탭/앱을 닫을 때 1회. 화면을 본 시간이 1초 미만이면 보내지 않음 | `article_id`, `source`, `content_type`, `seconds_visible`(탭이 보이던 초), `max_scroll_pct`(가장 깊이 읽은 위치 0~100), `completed` | `components/Reader.tsx` |
+| Article Read | 화면이 가려질 때(앱 전환·탭 전환·닫기)와 글을 떠날 때마다 그때까지 **본 구간**을 1회. 구간의 화면을 본 시간이 1초 미만이면 보내지 않음. 모바일 브라우저는 앱을 전환하거나 닫을 때 `pagehide`를 보내지 않는 경우가 많아 `visibilitychange`(hidden)에서도 보낸다 | `article_id`, `source`, `content_type`, `seconds_visible`(**이 구간**에서 탭이 보이던 초), `max_scroll_pct`(이 글에서 지금까지 가장 깊이 읽은 위치 0~100), `completed`(이 글에서 지금까지 완독했는지), `episode`(1부터. 1이 첫 구간) | `lib/useReadTracking.ts` |
 | Article Completed | 읽기 진행률이 **90%**에 처음 도달 (글당 1회) | `article_id`, `source`, `content_type` | `components/Reader.tsx` |
 | Translation Toggled | 한글 번역 스위치 | `article_id`(글 화면에서만), `on` | `lib/store.tsx` |
 | Sentence Action Sheet Opened | 문장을 탭해 팝오버(하이라이트·코멘트)가 열릴 때. 이름은 옛 "액션 시트"를 그대로 유지(바꾸면 기존 데이터와 끊김). 코멘트 말풍선의 수정·삭제 팝오버는 보내지 않고 `Note Edited`/`Note Deleted`로 잡힘 (닫을 때도 보내지 않음) | `article_id`, `sentence_id` | `components/Reader.tsx` |
@@ -57,7 +65,9 @@
 | Coach Mark Step Viewed | 아티클 상세에서 첫 방문 안내(플로팅 바 말풍선 투어)의 각 단계가 보일 때 | `step`(1~3) | `components/CoachMark.tsx` |
 | Coach Mark Completed | 마지막 단계에서 "알겠어요"를 눌렀을 때. 건너뛰기는 없다 | (없음) | `components/CoachMark.tsx` |
 
-- 완독 기준은 `Reader.tsx`의 `COMPLETE_AT`(90) 하나다. `Article Completed`, `Article Read.completed`가 같은 기준을 쓴다. 완독했을 때 화면에 보이는 UI(배너 등)는 없다. (PRD v0.3 F-41도 90%)
+- `Article Read`는 구간마다 따로 나가므로 한 글을 나갔다 돌아오면 2개 이상 나온다. **총 체류 시간은 같은 글·같은 사용자의 `seconds_visible`을 합치고**, 훑어봤는지는 `episode=1`의 `seconds_visible`로 본다. 글을 본 횟수는 `Article Viewed`로 센다.
+- v2 상세는 짧은 요약 화면이라 90% 스크롤은 "끝까지 내렸다"에 가깝다. 읽었는지 가를 때는 `Article Completed`만 보지 말고 `seconds_visible`을 함께 본다.
+- 완독 기준은 `lib/useReadTracking.ts`의 `COMPLETE_AT`(90) 하나다. `Article Completed`, `Article Read.completed`가 같은 기준을 쓴다. 완독했을 때 화면에 보이는 UI(배너 등)는 없다. (PRD v0.3 F-41도 90%)
 - `Translation Toggled`는 병기 읽기(`/contents/[id]/read`)의 스위치에서만 보낸다. v2에서 프로필의 "번역 항상 켜기"가 빠져 `article_id` 없는 이벤트는 더 나오지 않는다. 번역 설정은 서버에 저장하지 않고 이 기기에만 둔다.
 - `Article Read`·`Article Completed`는 상세(`ArticleDetail`)와 병기 읽기(`Reader`) 양쪽에서 같은 `useReadTracking`으로 보낸다. 두 화면을 구분하는 속성은 없으므로 필요하면 `Page View`의 `path`(`/read`로 끝나는지)로 가른다.
 
@@ -73,6 +83,7 @@
 | Article Saved Toggled | 글 저장/해제 | `article_id`, `on` | `lib/store.tsx` |
 | Article Liked Toggled | "도움이 됐어요"(엄지) 켜기/끄기. 서버에서 글별로 합산(비로그인 포함) | `article_id`, `on` | `lib/store.tsx` (`toggleLike`) |
 | Article Rated | 글 아래 별점 카드에서 별 선택(글당 한 번, 평가한 글에서는 카드가 안 보임) | `article_id`, `rating`(1~5) | `lib/store.tsx` (`rateArticle`) |
+| Rating Card Viewed | 별점 카드가 화면에 절반 이상 보일 때, 글당 1회(이미 평가한 글은 카드가 안 보여 세지 않음). 별점 참여율 = `Article Rated` ÷ `Rating Card Viewed` | `article_id`, `source`, `content_type` | `components/RatingCard.tsx` |
 
 `note_type`: 문장 코멘트면 `comment`, 글 전체 "내 생각"이면 `thought`.
 
@@ -98,7 +109,7 @@
 
 ## 삭제 예정 이벤트 (하이라이트·코멘트 제거 시)
 
-v2 디자인에서 하이라이트·코멘트를 없애기로 했다. 코드(`lib/store.tsx`, `components/Reader.tsx`)에서 기능을 걷어낼 때 아래도 함께 지운다. 현재 코드에는 아직 남아 있다.
+v2 디자인에서 하이라이트·코멘트를 없애기로 했다. 화면에서 가는 링크가 없어 **지금은 거의 쌓이지 않으며, 대시보드에서는 제외한다.** 코드(`lib/store.tsx`, `components/Reader.tsx`)에서 기능을 걷어낼 때 아래도 함께 지운다(v2 공개 때). 현재 코드에는 아직 남아 있다.
 
 | 지울 것 | 이유 |
 |---|---|
@@ -168,8 +179,18 @@ v2 디자인에서 하이라이트·코멘트를 없애기로 했다. 코드(`li
 
 - 위에 정의한 모든 이벤트는 `track()` 한 번으로 같은 이름·속성으로 두 도구에 전송된다. Amplitude는 `flushQueueSize: 1`이라 이벤트마다 바로 보낸다.
 - Amplitude는 자동 수집(autocapture)도 켜 둠: 페이지뷰(`[Amplitude] Page Viewed`), 세션, 폼 입력, 파일 다운로드, 클릭(`elementInteractions: true`, `[Amplitude] Element Clicked`). Mixpanel에는 자동 수집이 없다.
-- **후기 설문의 휴대폰 번호 입력란은 자동 수집에서 마스킹한다.** `formInteractions`·`elementInteractions`가 입력란 값을 보낼 수 있어 입력란에 `data-amp-mask`를 걸어 두었다. 설문 답변 본문과 번호는 `track()` 속성에도 넣지 않는다.
-- 그래서 Amplitude에는 직접 정의한 `Page View`와 자동 수집 `[Amplitude] Page Viewed`가 둘 다 보인다. 분석할 때 하나만 기준으로 삼는다.
+- **후기 설문의 휴대폰 번호 입력란과 답 영역은 자동 수집에서 마스킹한다.** `formInteractions`·`elementInteractions`가 입력란 값을 보낼 수 있어 입력란에 `data-amp-mask`를 걸어 두었다. 설문 답변 본문과 번호는 `track()` 속성에도 넣지 않는다.
+- 그래서 Amplitude에는 직접 정의한 `Page View`와 자동 수집 `[Amplitude] Page Viewed`가 둘 다 보인다. 분석할 때 하나만 기준으로 삼는다. (방문자는 `Page View`, 글을 본 사람은 `Article Viewed`)
+- 공통 속성(`design_version`·`env`·`is_internal`)은 `common-properties` 플러그인이 자동 수집 이벤트를 포함해 모든 이벤트에 붙인다. 제외 경로 필터(`exclude-untracked-paths`)와는 별개다.
+
+### 세션 리플레이
+
+`@amplitude/plugin-session-replay-browser`를 `lib/analytics.ts`의 `startSessionReplay()`가 필요할 때 불러와 붙인다. Mixpanel 리플레이는 켜지 않는다.
+
+- **녹화 대상:** `env=production`인 방문 전부(`sampleRate: 1`)와, 환경과 상관없이 `is_internal=true`인 기기(확인용). 제외 경로(`/design-system`)나 설문 미리보기 iframe에서 시작하면 켜지 않는다.
+- **가리기:** 기본 수준 `medium`(입력란 전부 가림, 화면 글자는 그대로). 유저가 쓴 글(내 생각·코멘트)과 프로필 이메일은 `amp-mask`, 후기 설문의 답 영역(보기·주관식)은 `amp-block`을 건다. 같은 요소에 `data-amp-mask`도 걸어 자동 수집 클릭 이벤트에 글자가 실리지 않게 한다. **유저가 쓴 글을 보여주는 화면을 새로 만들면 두 표시를 함께 건다.**
+- **Amplitude 설정:** 프로젝트의 Session Replay 개인정보 수준이 코드보다 우선한다. `Medium`이나 `Conservative`로 두고 `Light`로 낮추지 않는다.
+- **한도(Free):** 월 10,000건, 보관 1개월. 히트맵은 Free에 없다(2026-12-11 확인).
 - `is_guest`는 Amplitude에서 이벤트 속성이 아니라 **사용자 속성**이다. 차트에서 사용자 속성으로 필터/그룹하세요.
 
 ## 사용자 ID

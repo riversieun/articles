@@ -265,7 +265,7 @@ export function Overlays() {
                           </button>
                         </div>
                       </div>
-                      <p className="m-0 text-body-md leading-6 whitespace-pre-wrap wrap-anywhere text-pd-ink">{note.text}</p>
+                      <p data-amp-mask className="amp-mask m-0 text-body-md leading-6 whitespace-pre-wrap wrap-anywhere text-pd-ink">{note.text}</p>
                     </div>
                   )}
                 </>

@@ -2,12 +2,19 @@
 
 | 항목 | 내용 |
 |---|---|
-| 문서 상태 | Draft **v0.4.10** |
-| 버전 날짜 | 2026-12-08 (v0.4.9도 2026-12-08, v0.4.8은 2026-11-25) |
+| 문서 상태 | Draft **v0.4.11** |
+| 버전 날짜 | 2026-12-11 (v0.4.9·v0.4.10은 2026-12-08, v0.4.8은 2026-11-25) |
 | 이전 버전 | v0.3.1 — 사본: `docs/결정사항-히스토리/PRD_v0.3.1_261025.md`. 그 이전은 Git 히스토리 |
 | 플랫폼 | 모바일 웹 우선 + PC 반응형(태블릿·노트북·데스크탑). 기준점 768px·1280px, 값은 `DESIGN.md` "반응형 기준점" |
 | 필수 기술 | **Next.js (App Router)**, **Tailwind CSS** |
 | 서비스명 | **crumbit** (앱 바·브라우저 탭 제목에 소문자로 표기) |
+
+### v0.4.11 변경 요약 (v0.4.10 → v0.4.11) — 분석 이벤트·세션 리플레이
+- **모든 이벤트에 공통 속성 3개**: `design_version`(`v2`), `env`, `is_internal`(운영자 본인 기기, `?internal=1`로 표시). 대시보드는 `env=production`·`is_internal≠true`·`design_version=v2`로 거른다
+- **`Article Viewed`·`Rating Card Viewed` 추가**, `Article Read`는 화면이 가려질 때에도 구간별로(`episode`) 보낸다
+- **Amplitude 세션 리플레이 켜기**: 유저가 쓴 글·설문 답변·이메일·입력란은 가린다. 설문에서 고른 보기가 자동 수집 클릭 이벤트에 실리던 것도 함께 막았다
+- 개인정보처리방침에 화면 이용 장면의 재현 기록(1개월 보관)을 추가(시행일 2026-12-11)
+- §10에 북극성 지표(주간 가치 행동 독자 수)와 지표별 이벤트를 v2 기준으로 다시 씀
 
 ### v0.4.10 변경 요약 (v0.4.9 → v0.4.10) — 서비스 안 사용 후기 설문
 - **사용 후기 배너**: 누르면 서비스 안 설문(`/review`)으로 간다. 문구는 "크럼빗 사용 후기를 들려주세요 / 의견 남기면 커피 기프티콘 추첨해 증정 🎁"(본문 16px). 설문을 제출한 기기에서는 배너를 숨긴다. 외부 설문 주소(`NEXT_PUBLIC_REVIEW_URL`)는 더 쓰지 않는다.
@@ -408,15 +415,24 @@ ReadingState   user_id, content_id, progress, completed_at   (P1)
 
 이벤트 이름·속성의 **기준 문서는 `docs/analytics-events.md`** 이다(Mixpanel·Amplitude 동일 전송). PRD에는 지표와의 연결만 둔다.
 
+**북극성 지표: 주간 가치 행동 독자 수** — 한 주에 `Article Liked Toggled`(`on=true`), `Article Saved Toggled`(`on=true`), `Thought Added` 중 하나라도 한 사용자. "읽고 인사이트를 얻는다"는 v2의 약속을 가장 직접 보여주는 신호로 정했다.
+
+모든 이벤트에 `design_version`·`env`·`is_internal`이 붙으므로 지표는 `env=production`, `is_internal≠true`, `design_version=v2`로 거른다. 값이 없는 옛 데이터는 v1이다.
+
 | 지표 | 이벤트 |
 |---|---|
-| 상세 진입률, 필터 사용 | Article Opened, Feed Filter Selected (`topic`) |
-| 원문 이동 CTR | Original Article Clicked |
-| 읽기 완료율, 체류 시간 | Article Completed, Article Read |
-| 글 저장 | Article Saved Toggled |
-| 기록 작성 | Highlight Toggled, Comment Saved, Thought Added |
-| 로그인 전환 | Login Button Clicked, Login Completed, Backup Prompt Shown/Dismissed |
-| 이탈 | Logout, Account Deleted |
+| 방문자, 유입 채널 | Page View (유입 채널은 Amplitude 자동 수집 UTM·referrer) |
+| 글 도달률, 진입 경로별 카드 클릭률 | Article Viewed (`entry_point`, `direct` 포함), Article Opened, Feed Filter Selected (`topic`) |
+| 완독률, 훑어보기 비율, 체류 시간 | Article Completed, Article Read (`seconds_visible`, `max_scroll_pct`, `episode`) |
+| 가치 행동률(좋아요·저장·내 생각) | Article Liked Toggled, Article Saved Toggled, Thought Added |
+| 별점 참여율, 평균 별점 | Rating Card Viewed, Article Rated |
+| 원문 이동률 | Original Article Clicked |
+| 첫 방문 안내 | Coach Mark Step Viewed, Coach Mark Completed |
+| 후기 설문 | Home Banner Clicked, Review Survey Started/Step Completed/Abandoned/Submitted |
+| 로그인 전환(로그인을 켠 빌드에서만) | Backup Prompt Shown/Dismissed, Login Button Clicked, Login Completed |
+| 의견·이탈 | Feedback Sent (`kind`), Logout, Account Deleted |
+
+하이라이트·코멘트 이벤트는 v2 화면에서 빠졌으므로 대시보드에서 제외한다(삭제는 v2 공개 때). 화면 안의 문제를 볼 때는 Amplitude 세션 리플레이를 함께 본다.
 
 ---
 
@@ -534,6 +550,7 @@ ReadingState   user_id, content_id, progress, completed_at   (P1)
 | 버전 | 날짜 | 내용 |
 |---|---|---|
 | v0.2 | 2026-10-11 | 최초 정리(M0 프로토타입 기준) |
+| v0.4.11 | 2026-12-11 | 분석 공통 속성·`Article Viewed`·`Rating Card Viewed`, `Article Read` 전송 시점, Amplitude 세션 리플레이와 마스킹, 개인정보처리방침 개정(시행일 2026-12-11), §10 지표 정리 |
 | v0.4.10 | 2026-12-08 | 서비스 안 사용 후기 설문(F-96): 배너 → `/review` 연결, 시작·질문·응모·완료 화면, 실제 화면 다시 보기 시트, 중간 저장·이어 하기, 발표일 12-18. 배너 문구 "의견 남기면…"·본문 16px, 제출 후 배너 숨김 |
 | v0.4.9 | 2026-12-08 | 사용 후기 배너 문구 변경, 배너 폭 480px 초과 시 콘텐츠 가운데 정렬, 좌측 내비 호버 때 아이콘·라벨도 선택 탭 색 |
 | v0.4.8 | 2026-11-25 | PC 반응형 1단계(M3): 기준점 768px·1280px, 본문 한 컬럼(430/680px), 상단 헤더 모든 해상도 유지, 탭 이동만 좌측 내비(레일 80px → 사이드바 192px), 768px~ 시트를 가운데 모달로, 스낵바·플로팅 바 위치, 호버·포커스. 목록 그리드·상세 2단은 하지 않기로 함 |
