@@ -43,7 +43,7 @@ export function Feed() {
 
   return (
     <div className="tracking-body">
-      <ChipRow className="ns sticky top-12 z-20 flex gap-2 overflow-x-auto bg-surface px-6 pt-2 pb-1">
+      <ChipRow className="ns sticky top-12 z-20 flex gap-2 overflow-x-auto bg-surface px-6 pt-2 pb-3 -mb-2">
         {FILTERS.map(([key, label]) => (
           <FilterChip key={key} on={topic === key} onClick={() => go(key)}>
             {label}
