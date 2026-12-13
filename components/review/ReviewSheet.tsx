@@ -26,6 +26,7 @@ export function ReviewSheet({
   children,
   footer,
   bare = false,
+  closeButton = true,
 }: {
   open: boolean;
   onClose: () => void;
@@ -37,6 +38,8 @@ export function ReviewSheet({
   footer?: ReactNode;
   /** 본문 여백 없이 꽉 채운다(실제 화면 iframe). 등장 모션이 끝난 뒤 붙인다 */
   bare?: boolean;
+  /** 우측 위 닫기 버튼. 아래에 닫기 버튼이 따로 있는 시트(개인정보 동의)는 끈다 */
+  closeButton?: boolean;
 }) {
   const [mounted, setMounted] = useState(open);
   const [shown, setShown] = useState(false);
@@ -181,6 +184,7 @@ export function ReviewSheet({
           className="relative flex h-12 shrink-0 cursor-grab touch-none items-start justify-center pt-3 active:cursor-grabbing"
         >
           <span aria-hidden="true" className="h-1 w-9 rounded-full bg-pd-line" />
+          {closeButton && (
           <button
             type="button"
             aria-label="닫기"
@@ -190,6 +194,7 @@ export function ReviewSheet({
           >
             <IconClose size={20} />
           </button>
+          )}
         </div>
         <div className={cn("flex min-h-0 flex-1 flex-col overflow-y-auto", bare ? "" : "gap-4 px-6 pb-4")}>
           {bare ? settled && children : children}

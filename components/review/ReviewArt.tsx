@@ -103,15 +103,37 @@ export function GiftArt() {
   );
 }
 
-/** 완료 화면 체크: 별점 카드의 체크 모션(초록 원이 스프링으로 커지고 흰 체크 선이 그려짐) */
+/** 완료 화면 체크: 연한 초록 원(brand-tint, 스케일의 100 자리)이 스프링으로 커지고 브랜드 초록(brand, 500 자리) 체크 선이 그려진다 */
 export function DoneCheck() {
   return (
     <svg width="64" height="64" viewBox="-1.5 -1.5 36 36" fill="none" aria-hidden="true">
       <style>{CSS}</style>
       <g className="rv-done">
-        <circle cx="16.5" cy="16.5" r="15" fill="var(--color-brand)" stroke="var(--color-brand)" strokeWidth="3" />
-        <path className="rv-done-p" d="M10.5002 17.2499L15.0002 21.7499L22.5002 12.7499" pathLength="1" stroke="var(--ds-on-primary)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="16.5" cy="16.5" r="15" fill="var(--color-brand-tint)" stroke="var(--color-brand-tint)" strokeWidth="3" />
+        <path className="rv-done-p" d="M10.5002 17.2499L15.0002 21.7499L22.5002 12.7499" pathLength="1" stroke="var(--color-brand)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </g>
+    </svg>
+  );
+}
+
+/** 시작 화면 안내 아이콘(채움형 컬러, 24px): 시계 */
+export function ClockIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+      <circle cx="12" cy="12" r="10" fill="var(--color-brand)" />
+      <path d="M12 7v5.2l3.4 2.1" stroke="var(--color-surface)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** 시작 화면 안내 아이콘(채움형 컬러, 24px): 선물 */
+export function GiftIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+      <path d="M4 11h16v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5z" fill="var(--color-pd-like)" />
+      <rect x="2.5" y="7" width="19" height="4.5" rx="1.2" fill="var(--color-accent-sub-strong)" />
+      <path d="M12 7c-1.6-3.2-5.4-3.6-5.4-1.4C6.6 7 9.5 7 12 7zm0 0c1.6-3.2 5.4-3.6 5.4-1.4C17.4 7 14.5 7 12 7z" fill="var(--color-pd-like)" />
+      <path d="M12 7v14" stroke="var(--color-surface)" strokeWidth="2" />
     </svg>
   );
 }

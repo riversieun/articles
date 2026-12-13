@@ -31,12 +31,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { IconBack, IconChevron, IconClose } from "@/components/icons";
 import { ReviewSheet } from "./ReviewSheet";
-import { DoneCheck, GiftArt, PaperCheckArt } from "./ReviewArt";
+import { ClockIcon, DoneCheck, GiftArt, GiftIcon, PaperCheckArt } from "./ReviewArt";
 
 const MAX_TEXT = 300;
 
 /** 답변 형식 버전. 문항이 바뀌면 올린다(분석할 때 구분용) */
-const SURVEY_VERSION = "v4-261208";
+const SURVEY_VERSION = "v5-261213";
 
 type SheetKind = "filter" | "article" | "terms" | null;
 
@@ -222,18 +222,16 @@ export function ReviewSurvey() {
         <h1 className="m-0 text-headline leading-7.5 font-bold tracking-headline text-pd-ink">
           아티클 1개를 읽어보고
           <br />
-          참여해주세요
+          후기를 남겨주세요
         </h1>
-        <p className="m-0 text-body-md text-on-surface-muted">
-          읽어 본 경험을 바탕으로 답해 주시면 돼요. 약 2분 걸리고, 참여하신 분 중 추첨으로 커피 기프티콘을 드려요.
-        </p>
-        <ul className="m-0 mt-2 flex list-none flex-col gap-3 rounded-card bg-pd-tint p-4">
-          {["약 2분이면 끝나요", "질문 11~13개, 대부분 탭 한 번이면 돼요", "마지막에 커피 기프티콘 추첨에 응모할 수 있어요"].map((t) => (
-            <li key={t} className="flex items-center gap-2.5 text-body-sm text-pd-ink">
-              <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-brand-strong" />
-              {t}
-            </li>
-          ))}
+        {/* 안내: 배경 카드 없이 왼쪽 컬러 아이콘(채움) + 오른쪽 글 */}
+        <ul className="m-0 mt-4 flex list-none flex-col gap-5 p-0">
+          <li className="flex items-start gap-4 text-body-md text-pd-ink">
+            <span className="flex h-[1.6em] shrink-0 items-center"><ClockIcon /></span>약 2분 걸려요 (질문 10~12개)
+          </li>
+          <li className="flex items-start gap-4 text-body-md text-pd-ink">
+            <span className="flex h-[1.6em] shrink-0 items-center"><GiftIcon /></span>참여하신 분 중 추첨으로 커피 기프티콘을 드려요
+          </li>
         </ul>
       </div>
     );
@@ -366,9 +364,9 @@ export function ReviewSurvey() {
           </h1>
           <p className="m-0 text-body-md text-on-surface-muted">휴대폰 번호는 기프티콘 발송 후 바로 삭제해요.</p>
         </div>
-        {/* 타이틀 ↔ 번호 40px(gap 20 + 20), 번호 ↔ 동의 12px(gap 20 - 8) */}
+        {/* 타이틀 ↔ 번호 40px(gap 20 + 20), 번호 ↔ 동의 8px(gap 20 - 12) */}
         <div className="mt-5 flex flex-col gap-2">
-          <label htmlFor="review-phone" className="text-label-md font-semibold text-pd-ink">
+          <label htmlFor="review-phone" className="text-body-md font-semibold text-pd-ink">
             휴대폰 번호
           </label>
           <input
@@ -390,12 +388,12 @@ export function ReviewSurvey() {
             </p>
           )}
         </div>
-        <div className="-mt-2 flex items-center gap-3 py-1 pr-1">
+        <div className="-mt-3 flex items-center gap-3 pr-1">
           <button
             type="button"
             role="checkbox"
             aria-checked={agree}
-            aria-label="경품 추첨을 위한 개인정보 수집·이용 동의"
+            aria-label="경품 추첨을 위한 개인정보 수집ㆍ이용 동의"
             onClick={() => setAgree(!agree)}
             className={cn(
               "flex size-5.5 shrink-0 items-center justify-center rounded-sm border-[1.5px] border-solid p-0",
@@ -410,12 +408,12 @@ export function ReviewSurvey() {
               track("Review Survey Consent Viewed");
               setSheet("terms");
             }}
-            className="flex min-h-11 flex-1 items-center justify-between gap-2 border-0 bg-transparent p-0 text-left text-body-sm text-pd-ink"
+            className="flex min-h-11 flex-1 items-center justify-between gap-2 border-0 bg-transparent p-0 text-left text-body-sm text-pd-ink-muted"
           >
             <span>
-              <span className="font-semibold">[필수]</span> 경품 추첨을 위한 개인정보 수집·이용 동의
+              <span className="font-semibold">[필수]</span> 경품 추첨을 위한 개인정보 수집ㆍ이용 동의
             </span>
-            <IconChevron size={18} className="shrink-0 text-pd-icon" />
+            <IconChevron size={18} className="shrink-0 text-pd-ink-faint" />
           </button>
         </div>
         {error && (
@@ -428,13 +426,13 @@ export function ReviewSurvey() {
     const canEnter = valid && agree;
     foot = (
       <>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1">
           <PrimaryButton disabled={!canEnter || sending} onClick={() => submit(true)}>
             응모하고 제출하기
           </PrimaryButton>
-          <Button variant="secondary" disabled={sending} onClick={() => submit(false)} className="h-13 w-full rounded-pill text-body-md font-semibold">
+          <GhostButton disabled={sending} onClick={() => submit(false)}>
             응모 없이 제출하기
-          </Button>
+          </GhostButton>
         </div>
       </>
     );
@@ -477,6 +475,7 @@ export function ReviewSurvey() {
         open={sheet === "terms"}
         onClose={() => setSheet(null)}
         labelledBy="sheet-terms"
+        closeButton={false}
         footer={
           <>
             <PrimaryButton
@@ -567,8 +566,8 @@ function Check({ size = 14 }: { size?: number }) {
 }
 
 /**
- * 선택지 한 줄. "기타(직접 입력)"는 고르면 같은 줄이 입력란이 된다:
- * 라벨이 placeholder 색으로 바뀌고 커서가 깜빡인다. 한 줄을 넘으면 다음 줄로 넘어가며 줄이 늘어난다(별도 입력란을 아래에 열지 않는다).
+ * 선택지 한 줄. "기타 (직접 입력)"는 고르면 같은 줄이 "기타 : 직접 입력해주세요" 입력란이 된다:
+ * "기타 :"는 고른 선택지 글자 그대로, "직접 입력해주세요"는 placeholder 색이고 커서가 그 앞에서 깜빡인다. 한 줄을 넘으면 다음 줄로 넘어가며 줄이 늘어난다(별도 입력란을 아래에 열지 않는다).
  */
 function OptionRow({
   opt,
@@ -602,15 +601,17 @@ function OptionRow({
   );
   if (typing)
     return (
-      <div className={cn(cls, "items-start")}>
+      <div className={cn(cls, "items-start gap-x-3")}>
         <button type="button" role={multi ? "checkbox" : "radio"} aria-checked aria-label={opt.label} onClick={onClick} className="flex border-0 bg-transparent p-0 pt-0.5">
           {box}
         </button>
+        {/* "기타 :"는 고른 선택지 글자, 뒤는 입력란(placeholder 는 옅게). 커서는 placeholder 앞에서 깜빡인다 */}
+        <span className="shrink-0 font-semibold">기타 :</span>
         <textarea
           autoFocus
           rows={1}
           aria-label="기타 직접 입력"
-          placeholder={opt.label}
+          placeholder="직접 입력해주세요"
           maxLength={100}
           value={other.value}
           onChange={(e) => other.onChange(e.target.value)}
@@ -633,8 +634,8 @@ function TextField({ id, value, placeholder, onChange }: { id: string; value: st
   return (
     <div className="flex flex-col gap-1">
       <Textarea id={id} rows={4} className="border-pd-line" maxLength={MAX_TEXT} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
-      <span className="self-end text-caption text-on-surface-muted">
-        {value.length}/{MAX_TEXT}
+      <span className="self-end text-caption text-pd-ink-faint">
+        <span className="text-pd-ink">{value.length}</span>/{MAX_TEXT}
       </span>
     </div>
   );
