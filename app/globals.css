@@ -52,7 +52,51 @@
   --color-pd-glow-soft: #e2faed;
   /* 홈 사용 후기 배너 배경 */
   --color-pd-note: #f5ebff;
+  /* 색 단계 foundation(50~900, 2026-12-13). brand 500·100·200·700 = brand·brand-tint·brand-soft·brand-strong, lavender 300 = pd-like, neutral 900 = pd-ink */
+  --color-brand-50: #eefcf7;
+  --color-brand-100: #d5f7ec;
+  --color-brand-200: #a6edd5;
+  --color-brand-300: #7ceac4;
+  --color-brand-400: #5be6b6;
+  --color-brand-500: #3fe2aa;
+  --color-brand-600: #22bf8b;
+  --color-brand-700: #008759;
+  --color-brand-800: #006b47;
+  --color-brand-900: #004f35;
+  --color-blue-50: #eef5ff;
+  --color-blue-100: #dcebff;
+  --color-blue-200: #bcd8ff;
+  --color-blue-300: #93bfff;
+  --color-blue-400: #6aa4fa;
+  --color-blue-500: #4a8af0;
+  --color-blue-600: #3570d6;
+  --color-blue-700: #2a59ad;
+  --color-blue-800: #234885;
+  --color-blue-900: #1e3a66;
+  --color-lavender-50: #f5ebff;
+  --color-lavender-100: #eddcff;
+  --color-lavender-200: #dbbbfc;
+  --color-lavender-300: #c994ff;
+  --color-lavender-400: #b97ff3;
+  --color-lavender-500: #a066e0;
+  --color-lavender-600: #8550c4;
+  --color-lavender-700: #6a3ea0;
+  --color-lavender-800: #52317b;
+  --color-lavender-900: #3d255c;
+  --color-neutral-50: #ffffff;
+  --color-neutral-100: #f5f5f7;
+  --color-neutral-200: #e6e6ea;
+  --color-neutral-300: #d1d1d7;
+  --color-neutral-400: #b3b3bc;
+  --color-neutral-500: #8d8d99;
+  --color-neutral-600: #7f7f8a;
+  --color-neutral-700: #5e5e66;
+  --color-neutral-800: #313142;
+  --color-neutral-900: #1e1e28;
   --color-pd-like: #c994ff; /* 추천해요(엄지)를 눌렀을 때 색(보라). 별점 채움(pd-star-on 앰버)과는 다른 값 */
+  --color-pd-like-strong: var(--color-lavender-600); /* 라벤더 600. 후기 설문 시작 화면 선물 아이콘 리본 */
+  --color-pd-sky: var(--color-blue-100); /* 후기 설문 시작 화면 시계 배경 */
+  --color-pd-sky-hand: var(--color-blue-600); /* 시계 바늘 */
   --color-pd-snack: #4a4a52; /* 스낵바 배경(기존 #111 에서 어두운 회색으로) */
 }
 

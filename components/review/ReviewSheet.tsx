@@ -26,6 +26,7 @@ export function ReviewSheet({
   children,
   footer,
   bare = false,
+  closeButton = true,
 }: {
   open: boolean;
   onClose: () => void;
@@ -33,10 +34,13 @@ export function ReviewSheet({
   labelledBy?: string;
   /** 시트 윗변의 화면 위 기준 위치(px). 없으면 내용 높이(최대 85dvh) */
   top?: number;
-  children: ReactNode;
+  /** bare 시트는 함수로 받아 올라오기가 끝났는지(settled)를 넘긴다. 스켈레톤은 바로, 무거운 iframe 은 끝난 뒤 붙여 올라오는 모션이 끊기지 않게 */
+  children: ReactNode | ((settled: boolean) => ReactNode);
   footer?: ReactNode;
   /** 본문 여백 없이 꽉 채운다(실제 화면 iframe). 등장 모션이 끝난 뒤 붙인다 */
   bare?: boolean;
+  /** 우측 위 닫기 버튼. 아래에 닫기 버튼이 따로 있는 시트(개인정보 동의)는 끈다 */
+  closeButton?: boolean;
 }) {
   const [mounted, setMounted] = useState(open);
   const [shown, setShown] = useState(false);
@@ -171,7 +175,7 @@ export function ReviewSheet({
         )}
       >
         {/* 끌 수 있는 머리: 핸들 막대(36×4)는 가운데. 닫기 버튼은 누름 영역 44px, 아이콘 20px(pd-icon)이고
-            아이콘 오른쪽 끝이 본문 여백(24px)과 맞도록 right-3(12) + 버튼 안 여백 12. 누르면 pd-chip 원이 깔린다 */}
+            아이콘 오른쪽 끝이 본문 여백(24px)과 맞도록 right-3(12) + 버튼 안 여백 12. 누르는 영역은 44px, 호버·누름 때 깔리는 pd-chip 원은 36px(::before, 안쪽 4px) */}
         <div
           onPointerDown={onDown}
           onPointerMove={onMove}
@@ -181,18 +185,20 @@ export function ReviewSheet({
           className="relative flex h-12 shrink-0 cursor-grab touch-none items-start justify-center pt-3 active:cursor-grabbing"
         >
           <span aria-hidden="true" className="h-1 w-9 rounded-full bg-pd-line" />
+          {closeButton && (
           <button
             type="button"
             aria-label="닫기"
             onPointerDown={(e) => e.stopPropagation()}
             onClick={onClose}
-            className="absolute top-1 right-3 flex size-11 items-center justify-center rounded-full border-0 bg-transparent p-0 text-pd-icon transition-[background-color,transform] duration-150 ease-out active:scale-95 active:bg-pd-chip motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-pd-chip"
+            className="absolute top-1 right-3 flex size-11 items-center justify-center rounded-full border-0 bg-transparent p-0 text-pd-icon transition-transform duration-150 ease-out before:absolute before:inset-1 before:rounded-full before:transition-colors before:duration-150 before:content-[''] active:scale-95 active:before:bg-pd-chip motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:before:bg-pd-chip [&>svg]:relative"
           >
             <IconClose size={20} />
           </button>
+          )}
         </div>
         <div className={cn("flex min-h-0 flex-1 flex-col overflow-y-auto", bare ? "" : "gap-4 px-6 pb-4")}>
-          {bare ? settled && children : children}
+          {typeof children === "function" ? children(settled) : children}
         </div>
         {footer && <div className="flex flex-col gap-1 px-6 pt-2 pb-[max(24px,env(safe-area-inset-bottom))]">{footer}</div>}
       </div>
