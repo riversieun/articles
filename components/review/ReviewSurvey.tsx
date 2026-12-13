@@ -446,11 +446,14 @@ export function ReviewSurvey() {
         <h1 className="m-0 mt-3 text-headline leading-7.5 font-bold tracking-headline text-pd-ink">
           {already && !entered ? "이미 응답해 주셨어요" : "응답해 주셔서 감사합니다"}
         </h1>
-        <p className="m-0 text-body-md text-on-surface-muted">
-          추첨 결과는 12월 18일(금)에
-          <br />
-          당첨자에게 개별 연락 드려요.
-        </p>
+        {/* 추첨 안내는 이번에 응모하고 제출한 사람에게만 */}
+        {entered && (
+          <p className="m-0 text-body-md text-on-surface-muted">
+            추첨 결과는 12월 18일(금)에
+            <br />
+            당첨자에게 개별 연락 드려요.
+          </p>
+        )}
       </div>
     );
     foot = <PrimaryButton onClick={() => router.push("/")}>확인했어요</PrimaryButton>;
