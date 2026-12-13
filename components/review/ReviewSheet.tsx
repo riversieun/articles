@@ -174,7 +174,7 @@ export function ReviewSheet({
         )}
       >
         {/* 끌 수 있는 머리: 핸들 막대(36×4)는 가운데. 닫기 버튼은 누름 영역 44px, 아이콘 20px(pd-icon)이고
-            아이콘 오른쪽 끝이 본문 여백(24px)과 맞도록 right-3(12) + 버튼 안 여백 12. 누르면 pd-chip 원이 깔린다 */}
+            아이콘 오른쪽 끝이 본문 여백(24px)과 맞도록 right-3(12) + 버튼 안 여백 12. 누르는 영역은 44px, 호버·누름 때 깔리는 pd-chip 원은 40px(::before, 안쪽 2px) */}
         <div
           onPointerDown={onDown}
           onPointerMove={onMove}
@@ -190,7 +190,7 @@ export function ReviewSheet({
             aria-label="닫기"
             onPointerDown={(e) => e.stopPropagation()}
             onClick={onClose}
-            className="absolute top-1 right-3 flex size-11 items-center justify-center rounded-full border-0 bg-transparent p-0 text-pd-icon transition-[background-color,transform] duration-150 ease-out active:scale-95 active:bg-pd-chip motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-pd-chip"
+            className="absolute top-1 right-3 flex size-11 items-center justify-center rounded-full border-0 bg-transparent p-0 text-pd-icon transition-transform duration-150 ease-out before:absolute before:inset-0.5 before:rounded-full before:transition-colors before:duration-150 before:content-[''] active:scale-95 active:before:bg-pd-chip motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:before:bg-pd-chip [&>svg]:relative"
           >
             <IconClose size={20} />
           </button>

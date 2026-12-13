@@ -31,6 +31,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { IconBack, IconChevron, IconClose } from "@/components/icons";
 import { ReviewSheet } from "./ReviewSheet";
+import { PreviewFrame } from "./PreviewFrame";
 import { ClockIcon, DoneCheck, GiftArt, GiftIcon, PaperCheckArt } from "./ReviewArt";
 
 const MAX_TEXT = 300;
@@ -135,7 +136,9 @@ export function ReviewSurvey() {
   };
 
   const pickMulti = (q: Question, v: string) => {
-    let cur = (a[q.id] as string[] | undefined) ?? [];
+    // 이전 버전 답 문구가 임시 저장에 남아 있으면 개수에 잡혀 선택이 막히므로, 지금 선택지에 있는 것만 센다
+    const valid = new Set((q.opts ?? []).map((o) => o.label));
+    let cur = ((a[q.id] as string[] | undefined) ?? []).filter((x) => valid.has(x));
     if (cur.includes(v)) cur = cur.filter((x) => x !== v);
     else if (q.exclusive && v === q.exclusive) cur = [v];
     else {
@@ -226,10 +229,10 @@ export function ReviewSurvey() {
         </h1>
         {/* 안내: 배경 카드 없이 왼쪽 컬러 아이콘(채움) + 오른쪽 글 */}
         <ul className="m-0 mt-4 flex list-none flex-col gap-5 p-0">
-          <li className="flex items-start gap-4 text-body-md text-pd-ink">
+          <li className="flex items-start gap-4 text-body-md text-pd-ink-muted">
             <span className="flex h-[1.6em] shrink-0 items-center"><ClockIcon /></span>약 2분 걸려요 (질문 10~12개)
           </li>
-          <li className="flex items-start gap-4 text-body-md text-pd-ink">
+          <li className="flex items-start gap-4 text-body-md text-pd-ink-muted">
             <span className="flex h-[1.6em] shrink-0 items-center"><GiftIcon /></span>참여하신 분 중 추첨으로 커피 기프티콘을 드려요
           </li>
         </ul>
@@ -464,10 +467,10 @@ export function ReviewSurvey() {
 
       {/* 기능 다시 보기: 더미가 아니라 실제 화면(탐색 탭 / 아티클 상세)을 그대로 띄운다 */}
       <ReviewSheet open={sheet === "filter"} onClose={() => setSheet(null)} label="탐색 탭 주제 필터" top={sheetTop} bare>
-        <iframe title="탐색 탭" src="/explore" className="h-full w-full flex-1 border-0" />
+        <PreviewFrame kind="filter" title="탐색 탭" src="/explore" />
       </ReviewSheet>
       <ReviewSheet open={sheet === "article"} onClose={() => setSheet(null)} label="아티클 본문" top={sheetTop} bare>
-        <iframe title="아티클 본문" src={`/contents/${art.id}`} className="h-full w-full flex-1 border-0" />
+        <PreviewFrame kind="article" title="아티클 본문" src={`/contents/${art.id}`} />
       </ReviewSheet>
 
       {/* 개인정보 수집·이용 동의 */}
@@ -601,7 +604,7 @@ function OptionRow({
   );
   if (typing)
     return (
-      <div className={cn(cls, "items-start gap-x-3")}>
+      <div className={cn(cls, "items-start")}>
         <button type="button" role={multi ? "checkbox" : "radio"} aria-checked aria-label={opt.label} onClick={onClick} className="flex border-0 bg-transparent p-0 pt-0.5">
           {box}
         </button>
@@ -615,16 +618,16 @@ function OptionRow({
           maxLength={100}
           value={other.value}
           onChange={(e) => other.onChange(e.target.value)}
-          className="field-sizing-content min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-body-md font-normal text-pd-ink caret-pd-ink outline-none placeholder:text-pd-label"
+          className="-ml-2 field-sizing-content min-w-0 flex-1 resize-none border-0 bg-transparent p-0 text-body-md font-normal text-pd-ink caret-pd-ink outline-none placeholder:text-pd-label"
         />
       </div>
     );
   return (
     <button type="button" role={multi ? "checkbox" : "radio"} aria-checked={on} onClick={onClick} className={cls}>
       {box}
-      <span className="min-w-0 flex-1">
+      <span className="flex min-w-0 flex-1 flex-col">
         {opt.label}
-        {opt.ex && <span className="ml-1.5 text-body-sm font-normal text-pd-ink-faint">{opt.ex}</span>}
+        {opt.ex && <span className="text-body-sm font-normal text-pd-ink-faint">{opt.ex}</span>}
       </span>
     </button>
   );

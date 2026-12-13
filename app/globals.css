@@ -53,6 +53,8 @@
   /* 홈 사용 후기 배너 배경 */
   --color-pd-note: #f5ebff;
   --color-pd-like: #c994ff; /* 추천해요(엄지)를 눌렀을 때 색(보라). 별점 채움(pd-star-on 앰버)과는 다른 값 */
+  --color-pd-like-strong: #8550c4; /* 라벤더 600. 후기 설문 시작 화면 선물 아이콘 리본 */
+  --color-pd-sky: #93bfff; /* 파란 300. 후기 설문 시작 화면 시계 아이콘 */
   --color-pd-snack: #4a4a52; /* 스낵바 배경(기존 #111 에서 어두운 회색으로) */
 }
 
