@@ -190,10 +190,10 @@ export function CoachMark() {
           </p>
           <div className="mt-5 flex items-center justify-between gap-2">
             <span
-              className="text-body-sm text-on-surface-muted"
+              className="text-body-sm text-on-surface-muted tabular-nums"
               aria-label={`${step + 1}단계, 전체 3단계`}
             >
-              {step + 1}/3
+              <span className="font-bold text-on-surface">{step + 1}</span>/3
             </span>
             {/* 눈에 보이는 높이는 40px, 눌리는 영역(투명)은 44px */}
             <button
