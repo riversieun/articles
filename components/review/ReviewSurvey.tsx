@@ -228,11 +228,11 @@ export function ReviewSurvey() {
           후기를 남겨주세요
         </h1>
         {/* 안내: 배경 카드 없이 왼쪽 컬러 아이콘(채움) + 오른쪽 글 */}
-        <ul className="m-0 mt-4 flex list-none flex-col gap-5 p-0">
-          <li className="flex items-start gap-4 text-body-md text-pd-ink-muted">
+        <ul className="m-0 mt-6 flex list-none flex-col gap-5 p-0">
+          <li className="flex items-start gap-3 text-body-md text-pd-ink-muted">
             <span className="flex h-[1.6em] shrink-0 items-center"><ClockIcon /></span>약 2분 걸려요 (질문 10~12개)
           </li>
-          <li className="flex items-start gap-4 text-body-md text-pd-ink-muted">
+          <li className="flex items-start gap-3 text-body-md text-pd-ink-muted">
             <span className="flex h-[1.6em] shrink-0 items-center"><GiftIcon /></span>참여하신 분 중 추첨으로 커피 기프티콘을 드려요
           </li>
         </ul>
@@ -399,7 +399,7 @@ export function ReviewSurvey() {
             aria-label="경품 추첨을 위한 개인정보 수집∙이용 동의"
             onClick={() => setAgree(!agree)}
             className={cn(
-              "flex size-5.5 shrink-0 items-center justify-center rounded-xs border-[1.5px] border-solid p-0",
+              "flex size-5.5 shrink-0 items-center justify-center rounded-md border-[1.5px] border-solid p-0",
               agree ? "border-pd-ink bg-pd-ink text-white" : "border-border-strong bg-surface text-transparent",
             )}
           >
@@ -594,7 +594,7 @@ function OptionRow({
       aria-hidden="true"
       className={cn(
         "flex size-5 shrink-0 items-center justify-center border-[1.5px] border-solid",
-        multi ? "rounded-xs" : "rounded-full",
+        multi ? "rounded-md" : "rounded-full",
         on ? "border-pd-ink bg-pd-ink text-white" : "border-border-strong bg-surface text-transparent",
       )}
     >
