@@ -47,9 +47,9 @@ export function CoachMark() {
   // 처음 방문이면 시작. 로그인 계정의 "봤음" 기록까지 확인한 뒤에 정한다(다른 기기에서 본 사람에게 다시 뜨지 않게).
   // 시작한 뒤에는 "봤음"이 기록돼도 끊지 않는다. 다른 화면 안에 끼워 넣은 미리보기(iframe)에서는 띄우지 않는다.
   useEffect(() => {
-    // 개발 서버(npm run dev)에서는 본 기록과 상관없이 새로고침할 때마다 다시 보인다. 배포 빌드에는 영향이 없다.
-    const skipSeen = process.env.NODE_ENV !== "development" && coach.seen;
-    if (started.current || !coach.ready || skipSeen) return;
+    // 처음 한 번만 띄운다(다른 글을 열어도 다시 뜨지 않는다). 개발 서버에서는 주소에 ?coach=1 을 붙이면 다시 볼 수 있다.
+    const replay = process.env.NODE_ENV === "development" && new URLSearchParams(window.location.search).get("coach") === "1";
+    if (started.current || !coach.ready || (coach.seen && !replay)) return;
     if (window.self !== window.top) return;
     started.current = true;
     setStep(0);
