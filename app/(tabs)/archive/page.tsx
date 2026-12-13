@@ -48,7 +48,7 @@ export default function ArchivePage() {
 
   return (
     <div>
-      <div className="ns sticky top-12 z-20 flex gap-2 overflow-x-auto bg-surface px-6 pt-2 pb-1">
+      <div className="ns sticky top-12 z-20 flex gap-2 overflow-x-auto bg-surface px-6 pt-2 pb-3 -mb-2">
         {TABS.map(([key, label]) => (
           <FilterChip
             key={key}
