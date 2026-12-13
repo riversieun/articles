@@ -103,8 +103,8 @@ export function GiftArt() {
   );
 }
 
-/** 완료 화면 체크: 연한 초록 원(brand-tint, 100 자리)이 스프링으로 커지고 진한 초록(brand-strong #008759, 700 자리) 체크 선이 그려진다. 대비를 위해 500 대신 700 */
-export function DoneCheck({ circle = "var(--color-brand-tint)", check = "var(--color-brand-strong)" }: { circle?: string; check?: string }) {
+/** 완료 화면 체크: 연한 초록 원(brand-tint, 100 자리)이 스프링으로 커지고 초록 600(#22BF8B) 체크 선이 그려진다(2026-12-13 모션 랩 결정) */
+export function DoneCheck({ circle = "var(--color-brand-tint)", check = "var(--color-brand-600)" }: { circle?: string; check?: string }) {
   return (
     <svg width="64" height="64" viewBox="-1.5 -1.5 36 36" fill="none" aria-hidden="true">
       <style>{CSS}</style>
@@ -117,8 +117,8 @@ export function DoneCheck({ circle = "var(--color-brand-tint)", check = "var(--c
 }
 
 /** 시작 화면 안내 아이콘(채움형 컬러, 24px): 시계 */
-/** 시작 화면 안내 아이콘(24px). 파스텔 톤으로 채도를 맞춘다: 시계는 하늘색(blue 300), 선물은 라벤더(300·200) + 진한 라벤더 리본(600). 색은 모션 랩에서 바꿔 볼 수 있게 받는다 */
-export function ClockIcon({ face = "var(--color-pd-sky)", hand = "var(--color-surface)" }: { face?: string; hand?: string }) {
+/** 시작 화면 안내 아이콘(24px). 파스텔 톤으로 채도를 맞춘다: 시계는 파랑 200 배경 + 600 바늘, 선물은 라벤더(300·200) + 진한 라벤더 리본(600). 색은 모션 랩에서 바꿔 볼 수 있게 받는다 */
+export function ClockIcon({ face = "var(--color-pd-sky)", hand = "var(--color-pd-sky-strong)" }: { face?: string; hand?: string }) {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
       <circle cx="12" cy="12" r="10" fill={face} />

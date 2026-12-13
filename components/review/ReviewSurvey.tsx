@@ -396,10 +396,10 @@ export function ReviewSurvey() {
             type="button"
             role="checkbox"
             aria-checked={agree}
-            aria-label="경품 추첨을 위한 개인정보 수집ㆍ이용 동의"
+            aria-label="경품 추첨을 위한 개인정보 수집∙이용 동의"
             onClick={() => setAgree(!agree)}
             className={cn(
-              "flex size-5.5 shrink-0 items-center justify-center rounded-sm border-[1.5px] border-solid p-0",
+              "flex size-5.5 shrink-0 items-center justify-center rounded-xs border-[1.5px] border-solid p-0",
               agree ? "border-pd-ink bg-pd-ink text-white" : "border-border-strong bg-surface text-transparent",
             )}
           >
@@ -414,7 +414,7 @@ export function ReviewSurvey() {
             className="flex min-h-11 flex-1 items-center justify-between gap-2 border-0 bg-transparent p-0 text-left text-body-sm text-pd-ink-muted"
           >
             <span>
-              <span className="font-semibold">[필수]</span> 경품 추첨을 위한 개인정보 수집ㆍ이용 동의
+              <span className="font-semibold">[필수]</span> 경품 추첨을 위한 개인정보 수집∙이용 동의
             </span>
             <IconChevron size={18} className="shrink-0 text-pd-ink-faint" />
           </button>
@@ -467,10 +467,10 @@ export function ReviewSurvey() {
 
       {/* 기능 다시 보기: 더미가 아니라 실제 화면(탐색 탭 / 아티클 상세)을 그대로 띄운다 */}
       <ReviewSheet open={sheet === "filter"} onClose={() => setSheet(null)} label="탐색 탭 주제 필터" top={sheetTop} bare>
-        <PreviewFrame kind="filter" title="탐색 탭" src="/explore" />
+        {(ready: boolean) => <PreviewFrame ready={ready} kind="filter" title="탐색 탭" src="/explore" />}
       </ReviewSheet>
       <ReviewSheet open={sheet === "article"} onClose={() => setSheet(null)} label="아티클 본문" top={sheetTop} bare>
-        <PreviewFrame kind="article" title="아티클 본문" src={`/contents/${art.id}`} />
+        {(ready: boolean) => <PreviewFrame ready={ready} kind="article" title="아티클 본문" src={`/contents/${art.id}`} />}
       </ReviewSheet>
 
       {/* 개인정보 수집·이용 동의 */}
@@ -529,7 +529,7 @@ export function ReviewSurvey() {
 }
 
 const FIELD =
-  "box-border h-13 w-full rounded-xl border border-solid border-pd-line bg-surface px-3.5 text-body-md text-on-surface outline-none placeholder:text-pd-label focus:border-primary aria-invalid:border-danger";
+  "box-border h-13 w-full rounded-panel border border-solid border-pd-line bg-surface px-3.5 text-body-md text-on-surface outline-none placeholder:text-pd-label focus:border-primary aria-invalid:border-danger";
 
 function IconButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
   return (
@@ -546,7 +546,7 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
 
 function PrimaryButton({ children, ...p }: { children: ReactNode; onClick: () => void; disabled?: boolean }) {
   return (
-    <Button variant="accent" {...p} className="h-13 w-full rounded-pill text-body-md font-semibold">
+    <Button variant="accent" {...p} className="h-13 w-full rounded-full text-body-md font-semibold">
       {children}
     </Button>
   );
@@ -554,7 +554,7 @@ function PrimaryButton({ children, ...p }: { children: ReactNode; onClick: () =>
 
 function GhostButton({ children, ...p }: { children: ReactNode; onClick: () => void; disabled?: boolean }) {
   return (
-    <Button variant="ghost" {...p} className="h-11 w-full rounded-pill text-label-md text-on-surface-muted">
+    <Button variant="ghost" {...p} className="h-11 w-full rounded-full text-label-md text-on-surface-muted">
       {children}
     </Button>
   );
@@ -591,7 +591,7 @@ function OptionRow({
       aria-hidden="true"
       className={cn(
         "flex size-5 shrink-0 items-center justify-center border-[1.5px] border-solid",
-        multi ? "rounded-sm" : "rounded-full",
+        multi ? "rounded-xs" : "rounded-full",
         on ? "border-pd-ink bg-pd-ink text-white" : "border-border-strong bg-surface text-transparent",
       )}
     >
@@ -599,7 +599,7 @@ function OptionRow({
     </span>
   );
   const cls = cn(
-    "flex min-h-13 w-full items-center gap-3 rounded-xl border border-solid px-4 py-3 text-left text-body-md text-pd-ink transition-colors",
+    "flex min-h-13 w-full items-center gap-3 rounded-panel border border-solid px-4 py-3 text-left text-body-md text-pd-ink transition-colors",
     on ? "border-pd-ink bg-pd-tint font-semibold" : "border-pd-line bg-surface font-normal",
   );
   if (typing)
@@ -636,7 +636,7 @@ function OptionRow({
 function TextField({ id, value, placeholder, onChange }: { id: string; value: string; placeholder: string; onChange: (v: string) => void }) {
   return (
     <div className="flex flex-col gap-1">
-      <Textarea id={id} rows={4} className="border-pd-line" maxLength={MAX_TEXT} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+      <Textarea id={id} rows={4} className="rounded-panel border-pd-line" maxLength={MAX_TEXT} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
       <span className="self-end text-caption text-pd-ink-faint">
         <span className="text-pd-ink">{value.length}</span>/{MAX_TEXT}
       </span>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { isDone } from "@/lib/review";
 import { track } from "@/lib/analytics";
 
@@ -11,9 +11,9 @@ import { track } from "@/lib/analytics";
  * 설문을 제출한 기기에서는 보이지 않는다. 피드백을 충분히 받은 뒤에는 이 컴포넌트와 Home 의 <ReviewBanner /> 한 줄을 지우면 된다.
  */
 export function ReviewBanner() {
-  // 설문을 제출한 기기에서는 배너를 숨긴다(첫 렌더는 서버와 같게 보이고, 마운트 뒤 확인)
-  const [done, setDone] = useState(false);
-  useEffect(() => setDone(isDone()), []);
+  // 설문을 제출한 기기에서는 배너를 숨긴다. 완료 화면 "확인했어요"로 홈에 오는 클라이언트 이동에서는 렌더 때 바로 읽어
+  // 배너가 잠깐 보였다 사라지지 않게 한다(useEffect 로 확인하면 한 번 그려진 뒤 숨었다). 서버 렌더·첫 수화 때만 서버 값(false)을 쓴다.
+  const done = useSyncExternalStore(noop, isDone, () => false);
   if (done) return null;
   return (
     <section aria-label="사용 후기 안내" className="px-6 pt-3 pb-2">
@@ -33,3 +33,5 @@ export function ReviewBanner() {
     </section>
   );
 }
+
+const noop = () => () => {};

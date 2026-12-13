@@ -75,7 +75,8 @@ const COLORS: [name: string, hex: string, token: string, hint: string][] = [
   ["danger", "oklch(0.577 0.245 27.325)", "--ds-danger", "삭제·오류만"],
   ["like", "#C994FF", "--color-pd-like", "추천해요(엄지) 켜짐. 아이콘 전용(별점 채움은 앰버 #FFBF00)"],
   ["like-strong", "#8550C4", "--color-pd-like-strong", "후기 설문 선물 아이콘 리본. 아이콘 전용"],
-  ["sky", "#93BFFF", "--color-pd-sky", "후기 설문 시계 아이콘. 아이콘 전용"],
+  ["sky", "#BCD8FF", "--color-pd-sky", "후기 설문 시계 배경(blue-200). 아이콘 전용"],
+  ["sky-strong", "#3570D6", "--color-pd-sky-strong", "후기 설문 시계 바늘(blue-600). 아이콘 전용"],
   ["snack", "#4A4A52", "--color-pd-snack", "스낵바(토스트) 배경. 글자는 흰색"],
   ["pd-ink", "#1E1E28", "--color-pd-ink", "v2 본문·제목 글자, 선택된 칩·탭"],
   ["pd-ink-muted", "#5E5E66", "--color-pd-ink-muted", "v2 부제·날짜·영어 제목"],
@@ -91,6 +92,14 @@ const COLORS: [name: string, hex: string, token: string, hint: string][] = [
   ["pd-glow", "#AEFFE4", "--color-pd-glow", "v2 새로 등록된 글 카드의 초록 빛"],
   ["pd-note", "#F5EBFF", "--color-pd-note", "v2 사용 후기 배너 배경"],
 ];
+
+const SCALES: [name: string, note: string, hex: string[]][] = [
+  ["brand", "500 = brand, 100 = brand-tint, 200 = brand-soft, 700 = brand-strong", ["#EEFCF7", "#D5F7EC", "#A6EDD5", "#7CEAC4", "#5BE6B6", "#3FE2AA", "#22BF8B", "#008759", "#006B47", "#004F35"]],
+  ["blue", "아이콘·일러스트 전용", ["#EEF5FF", "#DCEBFF", "#BCD8FF", "#93BFFF", "#6AA4FA", "#4A8AF0", "#3570D6", "#2A59AD", "#234885", "#1E3A66"]],
+  ["lavender", "300 = pd-like, 50 = pd-note", ["#F5EBFF", "#EDDCFF", "#DBBBFC", "#C994FF", "#B97FF3", "#A066E0", "#8550C4", "#6A3EA0", "#52317B", "#3D255C"]],
+  ["neutral", "흰색(50)부터 가장 진한 글자 pd-ink(900)까지", ["#FFFFFF", "#F5F5F7", "#E6E6EA", "#D1D1D7", "#B3B3BC", "#8D8D99", "#7F7F8A", "#5E5E66", "#313142", "#1E1E28"]],
+];
+const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
 
 const TYPE: [name: string, cls: string, spec: string, sample: string][] = [
   ["display", "text-display font-bold tracking-display", "28 / 700 / 1.2", "Empty States Are a First Impression"],
@@ -112,6 +121,7 @@ const TYPE: [name: string, cls: string, spec: string, sample: string][] = [
 ];
 
 const RADII: [name: string, cls: string, px: string][] = [
+  ["xs", "rounded-xs", "4"],
   ["sm", "rounded-sm", "6"],
   ["md", "rounded-md", "8"],
   ["lg", "rounded-lg", "10"],
@@ -170,6 +180,27 @@ export default function DesignSystemPage() {
                 <span className="text-label-sm text-on-surface-muted">{hex}</span>
                 <span className="text-label-sm text-on-surface-muted">{hint}</span>
               </span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="color-scales" title="Color scales (50~900)" note="foundation 단계. 클래스는 bg-brand-500·text-neutral-700처럼 쓴다. 역할 이름(위 Colors)이 있으면 역할 이름을 먼저 쓴다.">
+        <div className="flex flex-col gap-6">
+          {SCALES.map(([name, note, hex]) => (
+            <div key={name} className="flex flex-col gap-2">
+              <p className="m-0 text-label-md font-semibold text-on-surface">
+                {name} <span className="font-normal text-on-surface-muted">· {note}</span>
+              </p>
+              <div className="grid grid-cols-5 gap-2 md:grid-cols-10">
+                {hex.map((h, i) => (
+                  <div key={h} className="flex flex-col gap-1">
+                    <div className="h-12 rounded-panel border border-solid border-border" style={{ background: h }} />
+                    <span className="text-label-sm text-on-surface">{STEPS[i]}</span>
+                    <span className="text-label-sm text-on-surface-muted">{h}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>
