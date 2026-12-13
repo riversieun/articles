@@ -95,8 +95,8 @@
   --color-neutral-900: #1e1e28;
   --color-pd-like: #c994ff; /* 추천해요(엄지)를 눌렀을 때 색(보라). 별점 채움(pd-star-on 앰버)과는 다른 값 */
   --color-pd-like-strong: var(--color-lavender-600); /* 라벤더 600. 후기 설문 시작 화면 선물 아이콘 리본 */
-  --color-pd-sky: var(--color-blue-400); /* 후기 설문 시작 화면 시계 배경 */
-  --color-pd-sky-hand: var(--color-blue-50); /* 시계 바늘 */
+  --color-pd-sky: var(--color-blue-100); /* 후기 설문 시작 화면 시계 배경 */
+  --color-pd-sky-hand: var(--color-blue-600); /* 시계 바늘 */
   --color-pd-snack: #4a4a52; /* 스낵바 배경(기존 #111 에서 어두운 회색으로) */
 }
 
@@ -242,7 +242,6 @@
   --tracking-display: -0.03em;
   --tracking-headline: -0.02em;
   --tracking-body: -0.01em;
-  --radius-xs: 4px; /* 체크박스 같은 작은 사각형. Tailwind 기본 2px를 4배수로 */
   --radius-card: 16px;
   --radius-pill: 26px;
   --radius-panel: 12px;

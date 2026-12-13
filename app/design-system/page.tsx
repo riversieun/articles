@@ -75,8 +75,8 @@ const COLORS: [name: string, hex: string, token: string, hint: string][] = [
   ["danger", "oklch(0.577 0.245 27.325)", "--ds-danger", "삭제·오류만"],
   ["like", "#C994FF", "--color-pd-like", "추천해요(엄지) 켜짐. 아이콘 전용(별점 채움은 앰버 #FFBF00)"],
   ["like-strong", "#8550C4", "--color-pd-like-strong", "후기 설문 선물 아이콘 리본. 아이콘 전용"],
-  ["sky", "#6AA4FA", "--color-pd-sky", "후기 설문 시계 배경(blue-400). 아이콘 전용"],
-  ["sky-hand", "#EEF5FF", "--color-pd-sky-hand", "후기 설문 시계 바늘(blue-50). 아이콘 전용"],
+  ["sky", "#DCEBFF", "--color-pd-sky", "후기 설문 시계 배경(blue-100). 아이콘 전용"],
+  ["sky-hand", "#3570D6", "--color-pd-sky-hand", "후기 설문 시계 바늘(blue-600). 아이콘 전용"],
   ["snack", "#4A4A52", "--color-pd-snack", "스낵바(토스트) 배경. 글자는 흰색"],
   ["pd-ink", "#1E1E28", "--color-pd-ink", "v2 본문·제목 글자, 선택된 칩·탭"],
   ["pd-ink-muted", "#5E5E66", "--color-pd-ink-muted", "v2 부제·날짜·영어 제목"],
@@ -121,7 +121,6 @@ const TYPE: [name: string, cls: string, spec: string, sample: string][] = [
 ];
 
 const RADII: [name: string, cls: string, px: string][] = [
-  ["xs", "rounded-xs", "4"],
   ["sm", "rounded-sm", "6"],
   ["md", "rounded-md", "8"],
   ["lg", "rounded-lg", "10"],

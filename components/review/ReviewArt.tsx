@@ -117,7 +117,7 @@ export function DoneCheck({ circle = "var(--color-brand-tint)", check = "var(--c
 }
 
 /** 시작 화면 안내 아이콘(채움형 컬러, 24px): 시계 */
-/** 시작 화면 안내 아이콘(24px). 파스텔 톤으로 채도를 맞춘다: 시계는 파랑 400 배경 + 50 바늘, 선물은 라벤더(300·200) + 진한 라벤더 리본(600). 색은 모션 랩에서 바꿔 볼 수 있게 받는다 */
+/** 시작 화면 안내 아이콘(24px). 파스텔 톤으로 채도를 맞춘다: 시계는 파랑 100 배경 + 600 바늘, 선물은 라벤더(300·200) + 진한 라벤더 리본(600). 색은 모션 랩에서 바꿔 볼 수 있게 받는다 */
 export function ClockIcon({ face = "var(--color-pd-sky)", hand = "var(--color-pd-sky-hand)" }: { face?: string; hand?: string }) {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">

@@ -399,7 +399,7 @@ export function ReviewSurvey() {
             aria-label="경품 추첨을 위한 개인정보 수집∙이용 동의"
             onClick={() => setAgree(!agree)}
             className={cn(
-              "flex size-5.5 shrink-0 items-center justify-center rounded-md border-[1.5px] border-solid p-0",
+              "flex size-5.5 shrink-0 items-center justify-center rounded-sm border-[1.5px] border-solid p-0",
               agree ? "border-pd-ink bg-pd-ink text-white" : "border-border-strong bg-surface text-transparent",
             )}
           >
@@ -594,7 +594,7 @@ function OptionRow({
       aria-hidden="true"
       className={cn(
         "flex size-5 shrink-0 items-center justify-center border-[1.5px] border-solid",
-        multi ? "rounded-md" : "rounded-full",
+        multi ? "rounded-sm" : "rounded-full",
         on ? "border-pd-ink bg-pd-ink text-white" : "border-border-strong bg-surface text-transparent",
       )}
     >
