@@ -99,6 +99,16 @@ export function IconSparkle({ size = 14, className }: P) {
   );
 }
 
+/** 체크리스트 항목 앞의 채운 원 + 체크. 원은 brand-soft, 체크는 brand-strong(초록 위에 흰색을 올리지 않는다) */
+export function IconCheckCircle({ size = 20, className }: P) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 20 20" fill="none" className={className}>
+      <circle cx="10" cy="10" r="10" className="fill-brand-soft" />
+      <path d="M5.75 10.25l2.75 2.75 5.75-6" className="stroke-brand-strong" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /** 하단 탭바 아이콘(Figma 홈 프레임의 에셋 경로). 글자색(currentColor)을 따른다. */
 export function IconHomeFill({ size = 24, className }: P) {
   return (

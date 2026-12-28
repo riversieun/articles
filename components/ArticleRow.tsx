@@ -60,8 +60,8 @@ export function ArticleRow({
   const href = `/contents/${a.id}`;
   const open = () => track("Article Opened", { ...articleProps(a.id), entry_point: entryPoint, position });
   return (
-    // PC(md~): hover 하면 썸네일 이미지만 커지고(ArticleThumb), 누르는 순간 98%로 줄어 눌림을 알린다.
-    <div className="group/article md:transition-transform md:duration-150 md:ease-[cubic-bezier(0.23,1,0.32,1)] md:active:scale-[0.98] motion-reduce:transform-none">
+    // 누르거나 hover 하면 썸네일 이미지만 커진다(ArticleThumb). 마우스를 쓰는 PC(md~)에서는 누르는 순간 카드도 98%로 줄어든다.
+    <div className="group/article md:transition-transform md:duration-150 md:ease-[cubic-bezier(0.23,1,0.32,1)] md:pointer-fine:motion-safe:active:scale-[0.98]">
       {position > 0 && <div aria-hidden="true" className="mx-6 h-px bg-panel" />}
       {/* 휴대폰: [제목 | 썸네일] 아래에 출처·책갈피 줄이 카드 폭을 채운다(책갈피는 카드 오른쪽 아래).
           768px~: 제목과 출처·책갈피를 왼쪽 한 묶음으로, 썸네일과 32px 띄워 두 덩어리로 나눈다. */}

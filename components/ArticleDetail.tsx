@@ -15,11 +15,13 @@ import { RatingCard } from "./RatingCard";
 import { CoachMark } from "./CoachMark";
 import { SourceLine } from "./ArticleRow";
 import "./float-bar.css";
-import { IconArrowUpRight, IconBack, IconBookmark, IconPenEdit, IconPenFilled, IconSparkle, IconTextDescription, IconThumbUp } from "./icons";
+import { IconArrowUpRight, IconBack, IconBookmark, IconCheckCircle, IconPenEdit, IconPenFilled, IconTextDescription, IconThumbUp } from "./icons";
 
 const SECTION = "flex flex-col gap-5 px-6 pt-8 pb-10";
 const HEADING = "m-0 text-heading font-bold tracking-display text-pd-ink";
-const FOOTER_BUTTON = "h-11.5 rounded-md border-pd-line px-4 text-body-md font-semibold text-pd-ink";
+// 누르면 자리는 그대로 두고 95%로 줄어든다(shadcn 버튼 기본의 1px 내려가기는 끈다)
+const FOOTER_BUTTON =
+  "h-11.5 rounded-md border-pd-line px-4 text-body-md font-semibold text-pd-ink transition-[scale,background-color] duration-160 ease-[cubic-bezier(0.23,1,0.32,1)] active:not-aria-[haspopup]:translate-y-0 motion-safe:active:scale-95";
 
 /**
  * 아티클 상세(요약형). 한 줄 요약 → 핵심 인사이트 → 원문 인용 → 업무 적용 → 별점 카드 → 피드백·원문 읽기.
@@ -87,8 +89,8 @@ export function ArticleDetail({ aid }: { aid: string }) {
             {TOPIC_LABEL[art.topic]}
           </span>
           <div className="flex flex-col gap-1.5">
-            <h1 className="m-0 text-title font-bold text-pd-ink">{art.titleKo}</h1>
-            <p lang="en" className="m-0 text-body-md leading-6 text-pd-ink-muted">
+            <h1 className="m-0 text-title font-bold text-pd-ink xl:text-display xl:tracking-display">{art.titleKo}</h1>
+            <p lang="en" className="m-0 text-headline text-pd-ink-muted xl:text-heading">
               {art.titleEn}
             </p>
           </div>
@@ -98,7 +100,7 @@ export function ArticleDetail({ aid }: { aid: string }) {
         </header>
 
         <section aria-label="한 문장 요약" className="flex flex-col px-6 pt-8 pb-5">
-          <div className="flex flex-col gap-4 rounded-card bg-pd-tint px-5 pt-5 pb-6">
+          <div className="flex flex-col gap-4 rounded-card bg-pd-tint px-6 pt-6 pb-7">
             <div className="flex items-center gap-0.5">
               <span className="relative size-4.5 shrink-0 overflow-clip text-pd-ink">
                 {/* 아이콘 색은 옆 글자(pd-ink)와 같다. currentColor */}
@@ -132,11 +134,14 @@ export function ArticleDetail({ aid }: { aid: string }) {
             <h2 className={HEADING}>원문은 이렇게 말해요</h2>
             <div className="flex flex-col gap-5">
               {art.quotes.map((q, i) => (
-                <blockquote key={i} className="m-0 flex flex-col gap-2.5 border-0 border-l-2 border-solid border-brand-soft pl-4">
-                  <p lang="en" className="m-0 font-quote text-body-lg leading-6 text-pd-ink">
-                    “{q.en}”
-                  </p>
-                  <p className="m-0 whitespace-pre-line text-body-sm leading-5.25 text-pd-ink-muted">{q.ko}</p>
+                <blockquote key={i} className="m-0 flex items-start gap-3">
+                  <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-brand-soft" />
+                  <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+                    <p lang="en" className="m-0 font-quote text-body-lg leading-6 text-pd-ink">
+                      “{q.en}”
+                    </p>
+                    <p className="m-0 whitespace-pre-line text-body-md leading-6 text-pd-ink-muted">{q.ko}</p>
+                  </div>
                 </blockquote>
               ))}
             </div>
@@ -148,10 +153,8 @@ export function ArticleDetail({ aid }: { aid: string }) {
             <h2 className={HEADING}>업무에 적용해보세요</h2>
             <ul className="m-0 flex list-none flex-col gap-5 p-0">
               {art.actions.map((t, i) => (
-                <li key={i} className="flex items-start gap-1">
-                  <span className="flex size-5.5 shrink-0 items-center justify-center text-brand-soft">
-                    <IconSparkle size={18} />
-                  </span>
+                <li key={i} className="flex items-start gap-2">
+                  <IconCheckCircle className="mt-0.5 shrink-0" />
                   <span className="min-w-0 flex-1 text-body-md leading-6 text-pd-ink">{t}</span>
                 </li>
               ))}

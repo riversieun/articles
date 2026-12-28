@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 /**
  * 글 썸네일. 원문이 공유용으로 내건 대표 이미지(data/thumbnails.json, scripts/fetch-thumbnails.mjs)를 원 주소에서 그대로 불러온다.
  * 비율은 원본을 따라 16:9. 이미지가 없거나(더미 글) 불러오지 못하면 panel 회색으로 자리만 채운다.
- * 768px 이상에서 글에 마우스를 올리면(부모의 group/article) 칸 안의 이미지만 5% 커진다. 칸 크기는 그대로.
+ * 글(부모의 group/article)을 누르는 동안, 768px 이상에서는 마우스를 올려도 칸 안의 이미지만 5% 커진다. 칸 크기는 그대로.
  * 썸네일은 글 목록에서만 쓰고 아티클 상세에는 넣지 않는다.
  */
 export function ArticleThumb({ a, className }: { a: Article; className?: string }) {
@@ -25,7 +25,7 @@ export function ArticleThumb({ a, className }: { a: Article; className?: string 
           decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setBroken(true)}
-          className="absolute inset-0 size-full object-cover md:transition-transform md:duration-300 md:ease-[cubic-bezier(0.23,1,0.32,1)] md:group-hover/article:scale-105 motion-reduce:transform-none"
+          className="absolute inset-0 size-full object-cover transition-[scale] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-has-[a:active]/article:scale-105 motion-safe:group-has-[a:active]/article:duration-160 motion-safe:md:group-hover/article:scale-105 motion-reduce:transition-none"
         />
       )}
       {a.kind === "video" && (
