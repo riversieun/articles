@@ -89,8 +89,8 @@ export function ArticleDetail({ aid }: { aid: string }) {
           <span className="w-fit rounded-md bg-brand-tint px-2.5 py-1.5 text-body-sm leading-4.5 font-medium text-brand-strong">
             {TOPIC_LABEL[art.topic]}
           </span>
-          <div className="flex flex-col gap-1.5">
-            <h1 className="m-0 text-title font-bold text-pd-ink xl:text-display xl:tracking-display">{art.titleKo}</h1>
+          <div className="flex flex-col gap-2 xl:gap-3">
+            <h1 className="m-0 text-title leading-8 font-bold tracking-body text-pd-ink xl:text-display xl:leading-10">{art.titleKo}</h1>
             <p lang="en" className="m-0 text-headline text-pd-ink-muted xl:text-heading">
               {art.titleEn}
             </p>
