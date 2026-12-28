@@ -19,9 +19,10 @@ import { IconArrowUpRight, IconBack, IconBookmark, IconCheckCircle, IconPenEdit,
 
 const SECTION = "flex flex-col gap-5 px-6 pt-8 pb-10";
 const HEADING = "m-0 text-heading font-bold tracking-display text-pd-ink";
-// 누르면 자리는 그대로 두고 95%로 줄어든다(shadcn 버튼 기본의 1px 내려가기는 끈다)
+// 누르면 자리는 그대로 두고 95%로 줄어든다(shadcn 버튼 기본의 1px 내려가기는 끈다).
+// 글자가 위아래로 흔들려 보이지 않게: 줄 높이를 24px로 고정해 세로 위치를 정수 px에 맞추고, 누르기 전부터 같은 레이어에서 그린다.
 const FOOTER_BUTTON =
-  "h-11.5 rounded-md border-pd-line px-4 text-body-md font-semibold text-pd-ink transition-[scale,background-color] duration-160 ease-[cubic-bezier(0.23,1,0.32,1)] active:not-aria-[haspopup]:translate-y-0 motion-safe:active:scale-95";
+  "h-11.5 rounded-md border-pd-line px-4 text-body-md leading-6 font-semibold text-pd-ink backface-hidden will-change-transform transition-[scale,background-color] duration-160 ease-[cubic-bezier(0.23,1,0.32,1)] active:not-aria-[haspopup]:translate-y-0 motion-safe:active:scale-95";
 
 /**
  * 아티클 상세(요약형). 한 줄 요약 → 핵심 인사이트 → 원문 인용 → 업무 적용 → 별점 카드 → 피드백·원문 읽기.
@@ -100,7 +101,7 @@ export function ArticleDetail({ aid }: { aid: string }) {
         </header>
 
         <section aria-label="한 문장 요약" className="flex flex-col px-6 pt-8 pb-5">
-          <div className="flex flex-col gap-4 rounded-card bg-pd-tint px-6 pt-6 pb-7">
+          <div className="flex flex-col gap-4 rounded-card bg-pd-tint p-6">
             <div className="flex items-center gap-0.5">
               <span className="relative size-4.5 shrink-0 overflow-clip text-pd-ink">
                 {/* 아이콘 색은 옆 글자(pd-ink)와 같다. currentColor */}

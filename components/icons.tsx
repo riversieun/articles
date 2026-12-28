@@ -99,12 +99,12 @@ export function IconSparkle({ size = 14, className }: P) {
   );
 }
 
-/** 체크리스트 항목 앞의 채운 원 + 체크. 원은 brand-soft, 체크는 brand-strong(초록 위에 흰색을 올리지 않는다) */
+/** 체크리스트 항목 앞의 채운 원 + 체크. 원은 brand-100, 체크는 brand-600 */
 export function IconCheckCircle({ size = 20, className }: P) {
   return (
     <svg aria-hidden="true" width={size} height={size} viewBox="0 0 20 20" fill="none" className={className}>
-      <circle cx="10" cy="10" r="10" className="fill-brand-soft" />
-      <path d="M5.75 10.25l2.75 2.75 5.75-6" className="stroke-brand-strong" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="10" cy="10" r="10" className="fill-brand-100" />
+      <path d="M5.75 10.25l2.75 2.75 5.75-6" className="stroke-brand-600" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
