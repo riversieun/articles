@@ -63,6 +63,11 @@ export const IconPen = (p: P) => (
     <path d="M3.5 20.5v-3.8L16.4 3.8a1.6 1.6 0 0 1 2.3 0l1.5 1.5a1.6 1.6 0 0 1 0 2.3L7.3 20.5z" />
   </Svg>
 );
+export const IconMenu = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </Svg>
+);
 export const IconClose = (p: P) => (
   <Svg {...p}>
     <path d="M6 6l12 12M18 6L6 18" />

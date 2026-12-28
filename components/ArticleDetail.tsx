@@ -10,7 +10,9 @@ import { useReadTracking } from "@/lib/useReadTracking";
 import { useScrollChrome } from "@/lib/useScrollChrome";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { AppBar } from "./AppBar";
 import { FeedbackDialog } from "./FeedbackDialog";
+import { NavDrawer } from "./NavDrawer";
 import { RatingCard } from "./RatingCard";
 import { CoachMark } from "./CoachMark";
 import { SourceLine } from "./ArticleRow";
@@ -54,22 +56,26 @@ export function ArticleDetail({ aid }: { aid: string }) {
 
   return (
     <div className="min-h-dvh bg-surface tracking-body">
-      {/* 상단 고정: 뒤로가기 + 읽기 진행(초록 선). 내려 읽으면 앱 바는 위로 들어가고 초록 선만 맨 위에 남는다. */}
-      <div className="pointer-events-none sticky top-0 z-30">
+      {/* 상단 고정: 앱 바 + 읽기 진행 막대. 내려 읽으면 앱 바는 위로 들어가고 막대만 맨 위에 남는다.
+          ~767px 는 뒤로가기만 있는 바(본문 컬럼 폭), 768px~ 는 홈과 같은 헤더 + 햄버거를 화면 전체 폭에 고정하고 막대도 전체 폭으로 채운다. */}
+      <div className="pointer-events-none sticky top-0 z-30 md:fixed md:inset-x-0">
         <div
           className={cn(
             "pointer-events-auto transition-transform ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
             hidden ? "-translate-y-12 duration-220" : "duration-300",
           )}
         >
-          <div inert={hidden} className="flex h-12 items-center justify-between bg-surface px-3">
-            <button
-              onClick={() => goBackInApp(router)}
-              aria-label="목록으로 돌아가기"
-              className="flex size-11 shrink-0 items-center justify-center border-0 bg-transparent text-pd-ink"
-            >
-              <IconBack size={22} sw={1.75} />
-            </button>
+          <div inert={hidden}>
+            <div className="flex h-12 items-center justify-between bg-surface px-3 md:hidden">
+              <button
+                onClick={() => goBackInApp(router)}
+                aria-label="목록으로 돌아가기"
+                className="flex size-11 shrink-0 items-center justify-center border-0 bg-transparent text-pd-ink"
+              >
+                <IconBack size={22} sw={1.75} />
+              </button>
+            </div>
+            <AppBar className="hidden md:static md:flex md:border-b-0" trailing={<NavDrawer />} />
           </div>
           <div
             role="progressbar"
@@ -83,6 +89,9 @@ export function ArticleDetail({ aid }: { aid: string }) {
           </div>
         </div>
       </div>
+
+      {/* 768px 이상에서 고정한 헤더(48px)와 막대(2px)의 자리 */}
+      <div aria-hidden="true" className="hidden h-12.5 md:block" />
 
       <article>
         <header className="flex flex-col gap-4.5 px-6 py-5">
