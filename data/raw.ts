@@ -39,7 +39,7 @@ export const RAW: RawArticle[] = [
       },
       {
         en: 'Speed, direction, and craft. The best teams don’t trade these off—they move quickly, choose deliberately, and refine relentlessly.',
-        ko: '속도, 방향, 장인 정신.\n좋은 팀은 이 3가지를 타협하지 않아요. 그들은 빠르게 움직이고, 고심한 뒤에 선택하고, 끈질기게 다듬어요.',
+        ko: '속도, 방향, 장인 정신. 좋은 팀은 이 3가지를 타협하지 않아요. 그들은 빠르게 움직이고, 고심한 뒤에 선택하고, 끈질기게 다듬어요.',
       },
     ],
     actions: [
