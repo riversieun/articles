@@ -63,6 +63,11 @@ export const IconPen = (p: P) => (
     <path d="M3.5 20.5v-3.8L16.4 3.8a1.6 1.6 0 0 1 2.3 0l1.5 1.5a1.6 1.6 0 0 1 0 2.3L7.3 20.5z" />
   </Svg>
 );
+export const IconMenu = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </Svg>
+);
 export const IconClose = (p: P) => (
   <Svg {...p}>
     <path d="M6 6l12 12M18 6L6 18" />
@@ -95,6 +100,16 @@ export function IconSparkle({ size = 14, className }: P) {
   return (
     <svg aria-hidden="true" width={size} height={size} viewBox="0 0 14 14" fill="currentColor" className={className}>
       <path d="M12.2027 6.49904L10.551 5.67321L9.07556 4.93547L9.05904 4.91896L8.32131 3.44348L7.49548 1.79183C7.30829 1.41745 6.69718 1.41745 6.50999 1.79183L5.68417 3.44348L4.94643 4.91896L4.92992 4.93547L3.45444 5.67321L1.80279 6.49904C1.6156 6.59263 1.49999 6.78532 1.49999 6.98903C1.49999 7.19273 1.6156 7.38542 1.80279 7.47902L3.45444 8.30484L4.92992 9.04258L4.94643 9.0591L5.68417 10.5346L6.50999 12.1862C6.60359 12.3734 6.79628 12.489 6.99999 12.489C7.20369 12.489 7.39638 12.3734 7.48998 12.1862L8.3158 10.5346L9.05354 9.0591L9.07006 9.04258L10.5455 8.30484L12.1972 7.47902C12.3844 7.38542 12.5 7.19273 12.5 6.98903C12.5 6.78532 12.3844 6.59263 12.1972 6.49904H12.2027Z" />
+    </svg>
+  );
+}
+
+/** 체크리스트 항목 앞의 채운 원 + 체크. 원은 brand-100, 체크는 brand-600 */
+export function IconCheckCircle({ size = 20, className }: P) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 20 20" fill="none" className={className}>
+      <circle cx="10" cy="10" r="10" className="fill-brand-100" />
+      <path d="M5.75 10.25l2.75 2.75 5.75-6" className="stroke-brand-600" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

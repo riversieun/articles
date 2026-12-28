@@ -58,7 +58,7 @@ export function TabBar() {
       className="pointer-events-none fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 mx-auto w-full max-w-[430px] px-5 md:hidden"
     >
       <div
-        className={`tab-bar-motion pointer-events-auto mx-auto flex items-center gap-2 overflow-hidden rounded-full bg-surface px-2 shadow-sm ring-1 ring-border transition-[width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`tab-bar-motion pointer-events-auto mx-auto flex items-center gap-2 overflow-hidden rounded-full bg-surface px-2 drop-shadow-[0_2px_6px_rgba(0,0,0,0.1)] transition-[width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isCompact ? "h-14 w-[266px]" : "h-16 w-[296px]"
         }`}
       >
