@@ -119,7 +119,7 @@ export function ArticleDetail({ aid }: { aid: string }) {
                   <span className="text-body-md leading-6.25 font-bold text-brand-soft">{String(i + 1).padStart(2, "0")}</span>
                   <div className="flex flex-col gap-2">
                     <h3 className="m-0 text-title-sm font-bold text-pd-ink">{it.title}</h3>
-                    <p className="m-0 text-body-md leading-6 text-pd-ink">{it.body}</p>
+                    <p className="m-0 whitespace-pre-line text-body-md leading-6 text-pd-ink">{it.body}</p>
                   </div>
                 </li>
               ))}
@@ -136,7 +136,7 @@ export function ArticleDetail({ aid }: { aid: string }) {
                   <p lang="en" className="m-0 font-quote text-body-lg leading-6 text-pd-ink">
                     “{q.en}”
                   </p>
-                  <p className="m-0 text-body-sm leading-5.25 text-pd-ink-muted">{q.ko}</p>
+                  <p className="m-0 whitespace-pre-line text-body-sm leading-5.25 text-pd-ink-muted">{q.ko}</p>
                 </blockquote>
               ))}
             </div>
