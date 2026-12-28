@@ -20,6 +20,8 @@ import "./float-bar.css";
 import { IconArrowUpRight, IconBack, IconBookmark, IconCheckCircle, IconPenEdit, IconPenFilled, IconTextDescription, IconThumbUp } from "./icons";
 
 const SECTION = "flex flex-col gap-5 px-6 pt-8 pb-10";
+// 인사이트 → 원문 인용 → 적용점 사이는 80px(앞 구획 아래 40 + 뒤 구획 위 40)
+const NEXT_SECTION = cn(SECTION, "pt-10");
 const HEADING = "m-0 text-heading font-bold tracking-display text-pd-ink";
 // 누르면 자리는 그대로 두고 95%로 줄어든다(shadcn 버튼 기본의 1px 내려가기는 끈다).
 // 글자가 위아래로 흔들려 보이지 않게: 줄 높이를 24px로 고정해 세로 위치를 정수 px에 맞추고, 누르기 전부터 같은 레이어에서 그린다.
@@ -131,7 +133,12 @@ export function ArticleDetail({ aid }: { aid: string }) {
                   <span className="text-body-md leading-6.25 font-bold text-brand-soft">{String(i + 1).padStart(2, "0")}</span>
                   <div className="flex flex-col gap-2">
                     <h3 className="m-0 text-title-sm font-bold text-pd-ink">{it.title}</h3>
-                    <p className="m-0 whitespace-pre-line text-body-md leading-6 text-pd-ink">{it.body}</p>
+                    {/* 빈 줄로 나뉜 문단은 소제목–첫 문단과 같은 8px 간격 */}
+                    {it.body.split(/\n{2,}/).map((para, j) => (
+                      <p key={j} className="m-0 whitespace-pre-line text-body-md leading-6 text-pd-ink">
+                        {para}
+                      </p>
+                    ))}
                   </div>
                 </li>
               ))}
@@ -140,7 +147,7 @@ export function ArticleDetail({ aid }: { aid: string }) {
         )}
 
         {art.quotes.length > 0 && (
-          <section className={SECTION}>
+          <section className={NEXT_SECTION}>
             <h2 className={HEADING}>원문은 이렇게 말해요</h2>
             <div className="flex flex-col gap-5">
               {art.quotes.map((q, i) => (
@@ -159,7 +166,7 @@ export function ArticleDetail({ aid }: { aid: string }) {
         )}
 
         {art.actions.length > 0 && (
-          <section className={SECTION}>
+          <section className={NEXT_SECTION}>
             <h2 className={HEADING}>업무에 적용해보세요</h2>
             <ul className="m-0 flex list-none flex-col gap-5 p-0">
               {art.actions.map((t, i) => (
