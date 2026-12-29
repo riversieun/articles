@@ -5,7 +5,7 @@ import type { RawArticle } from "@/lib/types";
 export const RAW: RawArticle[] = [
   {
     // 진짜 아티클 1호. 원문: Figma Blog. 요약·인사이트·인용·적용은 운영자 검수 완료(2026.12.28). paras 번역은 검수 전 AI 초안.
-    id: 'r1', src: 'figma', topic: 'mindset', sourceLine: 'Figma', date: '2026.05.22', url: 'https://www.figma.com/blog/what-matters-when-anyone-can-build/',
+    id: 'r1', src: 'figma', topic: 'mindset', sourceLine: 'Figma', date: '2026.05.23', url: 'https://www.figma.com/blog/what-matters-when-anyone-can-build/',
     titleKo: '누구나 만들 수 있는 시대에 무엇이 중요한가',
     titleEn: 'What matters when anyone can build',
     summary: 'AI 때문에 누구나 빠르게 프로덕트를 만들 수 있게 됐다면, 진짜 경쟁력은 무엇을 만들지 고를 수 있는 판단력과 퀄리티를 끌어올리는 장인 정신이에요.',
