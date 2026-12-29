@@ -84,8 +84,8 @@ export const RAW: RawArticle[] = [
   },
 
   {
-    // 진짜 아티클 2호. 원문: NN/g. 요약·인사이트·인용·적용은 운영자 검수 완료(2026.12.29). 본문 발췌(paras)는 싣지 않는다.
-    id: 'r2', src: 'nng', topic: 'process', sourceLine: 'NN/g', date: '2026.03.13', url: 'https://www.nngroup.com/articles/design-process-isnt-dead/',
+    // 진짜 아티클 2호. 원문: NN/G. 요약·인사이트·인용·적용은 운영자 검수 완료(2026.12.29). 본문 발췌(paras)는 싣지 않는다.
+    id: 'r2', src: 'nng', topic: 'process', sourceLine: 'NN/G', date: '2026.03.13', url: 'https://www.nngroup.com/articles/design-process-isnt-dead/',
     titleKo: '디자인 프로세스는 죽지 않았다, 압축됐을 뿐이다',
     titleEn: 'Design Process Isn\'t Dead, It’s Compressed',
     summary: 'AI 시대에 디자인 프로세스는 압축됐을 뿐이라 해결하려는 문제에 맞는 접근법을 고르는 능력이 중요해요.',
@@ -127,7 +127,7 @@ export const RAW: RawArticle[] = [
 
   // ───── 더미 글 3개 (화면 확인용). 제목·요약·인사이트·인용은 Paper 시안의 샘플 문구이고 실제 원문이 아니다. 운영 빌드에서는 숨겨진다(NEXT_PUBLIC_SHOW_DUMMY).
   {
-    id: 'd1', dummy: true, src: 'nng', topic: 'process', sourceLine: 'NN/g', date: '2026.11.03', url: 'https://www.nngroup.com/',
+    id: 'd1', dummy: true, src: 'nng', topic: 'process', sourceLine: 'NN/G', date: '2026.11.03', url: 'https://www.nngroup.com/',
     titleKo: '사용자가 온보딩을 건너뛰는 이유와 그 대안',
     titleEn: 'Why users skip your onboarding (and what to do instead)',
     summary: '사용자에게 적절한 온보딩을 제공할 수 있는 방안을 추천하는 글이에요.',
@@ -159,7 +159,7 @@ export const RAW: RawArticle[] = [
     ]
   },
   {
-    id: 'd2', dummy: true, src: 'nng', topic: 'process', sourceLine: 'NN/g', date: '2026.11.02', url: 'https://www.nngroup.com/',
+    id: 'd2', dummy: true, src: 'nng', topic: 'process', sourceLine: 'NN/G', date: '2026.11.02', url: 'https://www.nngroup.com/',
     titleKo: '디자인 시스템은 라이브러리가 아니라 제품이다',
     titleEn: 'Your design system is a product, not a library',
     summary: '디자인 시스템을 컴포넌트 모음이 아니라 사용자와 로드맵이 있는 제품으로 운영해야 하는 이유를 정리한 글이에요.',
@@ -185,7 +185,7 @@ export const RAW: RawArticle[] = [
     ]
   },
   {
-    id: 'd3', dummy: true, src: 'nng', topic: 'process', sourceLine: 'NN/g', date: '2026.11.01', url: 'https://www.nngroup.com/',
+    id: 'd3', dummy: true, src: 'nng', topic: 'process', sourceLine: 'NN/G', date: '2026.11.01', url: 'https://www.nngroup.com/',
     titleKo: '핸드오프의 끝, 함께 만드는 초안의 시대',
     titleEn: 'Handoffs are dead. Long live the shared draft',
     summary: '디자인을 완성해서 넘기는 핸드오프 대신, 디자이너와 개발자가 초안을 함께 다듬는 방식으로 옮겨 가야 한다는 글이에요.',

@@ -36,6 +36,11 @@ UI 작업 전에 반드시 DESIGN.md를 먼저 읽을 것.
 - 구글 로그인 노출은 환경변수 `NEXT_PUBLIC_LOGIN_ENABLED`(`false`면 숨김)로 정한다. Vercel Production 값이 의도와 맞는지 확인하고, 값은 빌드 때 박히므로 바꾸면 다시 배포한다. (설명: `docs/supabase-설정.md` 4-1)
 - 앱 안 브라우저 안내 시트는 개발 서버에서 주소에 `?inapp=1`을 붙여 확인한다. 배포 빌드에는 들어가지 않는다.
 
+### 글 등록(NN/G)
+- 출처 표기는 `NN/G`(모두 대문자)로 쓴다. `data/raw.ts`의 `sourceLine`도 같다.
+- 썸네일은 [NN/G 아티클 목록](https://www.nngroup.com/articles/)에 그 글의 썸네일이 있는지 확인한다. 있으면 그 이미지 주소를 `data/thumbnails.json`에 `"via": "nng-list"`로 직접 적는다. 없으면 아무것도 적지 않는다(화면에서 흰 바탕+테두리+NN/G 로고가 나온다).
+- 글 페이지의 공유용 이미지(og:image)는 썸네일로 치지 않는다. `scripts/fetch-thumbnails.mjs`는 NN/G를 건너뛴다.
+
 ### 깃허브 기록(협업 방식)
 - 브랜치: 작업 하나에 브랜치 하나, main에서 딴다. 이름은 `종류/짧은-설명`(예: `feat/review-banner-center`). main에 직접 푸시하지 않는다.
 - 커밋 메시지: `종류: 한 일`(한글, 첫 줄 50자 안쪽). 종류는 `feat`(기능·화면) · `fix`(버그) · `style`(보이는 것만 다듬기) · `docs`(문서) · `refactor`(동작 같고 코드 정리) · `chore`(설정·잡일). 본문에는 `- 왜:` `- 무엇:` `- 문서:`를 적는다. 커밋 하나에 이유 하나.

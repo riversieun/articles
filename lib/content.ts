@@ -95,7 +95,7 @@ export const SOURCE_LABEL: Record<SourceKey, string> = {
   figma: "Figma",
   medium: "Medium",
   hn: "Hacker News",
-  nng: "NN/g",
+  nng: "NN/G",
   lenny: "Lenny's Podcast",
 };
 
