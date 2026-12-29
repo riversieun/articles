@@ -7,7 +7,7 @@ import { TOPICS, lib } from "@/lib/content";
 import { articleProps, track } from "@/lib/analytics";
 import type { Article, TopicKey } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { ArticleThumb } from "./ArticleThumb";
+import { ArticleThumb, SOURCE_LOGO } from "./ArticleThumb";
 import { ArticleRow, SaveButton, SourceLine } from "./ArticleRow";
 import { EXPLORE_TOP_KEY } from "./Feed";
 import { ChipRow } from "./ChipRow";
@@ -58,7 +58,7 @@ export function Home() {
 
   // 썸네일이 있는 글을 앞에 둔다. 운영에서는 모든 글이 실제 글이라 날짜순 그대로이고, 개발 서버에서만 빈 칸인 더미 글이 뒤로 간다.
   const latest = [...lib.arts]
-    .sort((a, b) => Number(!!b.thumb) - Number(!!a.thumb) || b.date.localeCompare(a.date))
+    .sort((a, b) => Number(!!(b.thumb || SOURCE_LOGO[b.src])) - Number(!!(a.thumb || SOURCE_LOGO[a.src])) || b.date.localeCompare(a.date))
     .slice(0, HERO_COUNT);
   const inTopic = lib.arts.filter((a) => a.topic === topic).sort((a, b) => b.date.localeCompare(a.date));
   const shown = inTopic.slice(0, TOPIC_LIMIT);

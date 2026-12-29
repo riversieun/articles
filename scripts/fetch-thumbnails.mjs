@@ -10,6 +10,7 @@
  * 출처별 방법
  *   YouTube   : 공식 oEmbed API(thumbnail_url). maxresdefault 가 있으면 그것, 없으면 hqdefault.
  *   Medium    : 글 페이지가 봇을 막아 403. 출판물 RSS(/feed)의 첫 이미지를 쓴다. RSS 에 없는(오래된) 글은 실패로 남긴다.
+ *   NN/g      : 수집하지 않는다(목록에 썸네일이 없는 곳이라 화면에서 사이트 로고를 쓴다).
  *   그 밖      : 글 HTML 의 og:image → twitter:image.
  * 찾은 주소는 실제로 이미지가 오는지(200, image/*) 한 번 더 확인한다.
  */
@@ -116,7 +117,7 @@ async function resolve(url) {
 const today = new Date().toISOString().slice(0, 10);
 for (const { id, url } of items) {
   if (!all && out[id]?.src) continue;
-  if (/^https?:\/\/(www\.)?nngroup\.com\/?$/.test(url)) continue; // 더미 글의 자리표시 주소
+  if (/(^|\.)nngroup\.com$/.test(new URL(url).hostname)) continue; // NN/g 는 썸네일 대신 사이트 로고를 쓴다(components/ArticleThumb.tsx)
   try {
     const t = await resolve(url);
     t.src = sized(t.src);
