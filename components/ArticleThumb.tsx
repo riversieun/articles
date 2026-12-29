@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * 글 썸네일. 원문이 공유용으로 내건 대표 이미지(data/thumbnails.json, scripts/fetch-thumbnails.mjs)를 원 주소에서 그대로 불러온다.
- * 비율은 원본을 따라 16:9. 이미지가 없거나 불러오지 못하면 panel 회색으로 자리를 채우고, SOURCE_LOGO 에 있는 출처는 그 위 가운데에 사이트 로고를 둔다.
- * NN/g 는 글 목록에 썸네일이 없는 곳이라 수집 스크립트가 건너뛰고 늘 로고를 쓴다.
+ * 비율은 원본을 따라 16:9. 이미지가 없거나 불러오지 못하면 panel 회색으로 자리를 채운다. SOURCE_LOGO 에 있는 출처는 대신 가운데에 사이트 로고를 둔다.
+ * 로고를 두는 칸은 흰 바탕에 panel 테두리다. NN/G 는 아티클 목록에 썸네일이 있는 글만 data/thumbnails.json 에 직접 적는다(CLAUDE.md "글 등록").
  * 글(부모의 group/article)을 누르는 동안, 768px 이상에서는 마우스를 올려도 칸 안의 이미지만 5% 커진다. 칸 크기는 그대로.
  * 썸네일은 글 목록에서만 쓰고 아티클 상세에는 넣지 않는다.
  */
@@ -21,7 +21,7 @@ export function ArticleThumb({ a, className }: { a: Article; className?: string 
   const show = a.thumb && !broken;
   const logo = SOURCE_LOGO[a.src];
   return (
-    <div className={cn("relative aspect-video shrink-0 overflow-hidden bg-panel", className)}>
+    <div className={cn("relative aspect-video shrink-0 overflow-hidden bg-panel", !show && logo && "border border-panel bg-surface", className)}>
       {show && (
         // 원 주소에서 바로 불러온다(우리 서버·이미지 최적화 서버에 복제본을 만들지 않는다). 제목이 바로 옆에 있어 대체 텍스트는 비운다.
         // eslint-disable-next-line @next/next/no-img-element

@@ -10,7 +10,7 @@
  * 출처별 방법
  *   YouTube   : 공식 oEmbed API(thumbnail_url). maxresdefault 가 있으면 그것, 없으면 hqdefault.
  *   Medium    : 글 페이지가 봇을 막아 403. 출판물 RSS(/feed)의 첫 이미지를 쓴다. RSS 에 없는(오래된) 글은 실패로 남긴다.
- *   NN/g      : 수집하지 않는다(목록에 썸네일이 없는 곳이라 화면에서 사이트 로고를 쓴다).
+ *   NN/G      : 수집하지 않는다. 아티클 목록에 썸네일이 있는 글만 via "nng-list" 로 직접 적고(--all 로도 지우지 않는다), 나머지는 화면에서 사이트 로고를 쓴다.
  *   그 밖      : 글 HTML 의 og:image → twitter:image.
  * 찾은 주소는 실제로 이미지가 오는지(200, image/*) 한 번 더 확인한다.
  */
@@ -24,7 +24,8 @@ const all = process.argv.includes("--all");
 // raw.ts 는 한 글의 id·url 이 한 줄에 있다: id: 'r1', ... url: 'https://...'
 const items = [...readFileSync(RAW, "utf8").matchAll(/id: '([^']+)'[^\n]*?url: '([^']+)'/g)].map(([, id, url]) => ({ id, url }));
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
-const out = all ? {} : { ...prev };
+// 손으로 적은 NN/G 목록 썸네일은 --all 로 다시 모을 때도 남긴다
+const out = all ? Object.fromEntries(Object.entries(prev).filter(([, t]) => t.via === "nng-list")) : { ...prev };
 
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&#x2F;/g, "/").replace(/&quot;/g, '"');
 const get = (url) => fetch(url, { headers: { "user-agent": UA, accept: "text/html,application/xhtml+xml,*/*" }, redirect: "follow", signal: AbortSignal.timeout(20000) });
@@ -117,7 +118,7 @@ async function resolve(url) {
 const today = new Date().toISOString().slice(0, 10);
 for (const { id, url } of items) {
   if (!all && out[id]?.src) continue;
-  if (/(^|\.)nngroup\.com$/.test(new URL(url).hostname)) continue; // NN/g 는 썸네일 대신 사이트 로고를 쓴다(components/ArticleThumb.tsx)
+  if (/(^|\.)nngroup\.com$/.test(new URL(url).hostname)) continue; // NN/G 는 자동 수집하지 않는다(CLAUDE.md "글 등록")
   try {
     const t = await resolve(url);
     t.src = sized(t.src);
